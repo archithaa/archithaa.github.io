@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architha A. Murthy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F8F7F4;
+    --ink: #1A1A18;
+    --mid: #5A5A56;
+    --faint: #9A9A96;
+    --rule: #E0DDD6;
+    --blue: #1B3A6B;
+    --blue-light: #EBF0F8;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 5rem 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 2rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    padding-top: 9rem;
+    padding-bottom: 5rem;
+  }
+  .hero-question {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .hero-question em {
+    font-style: normal;
+    color: var(--blue);
+  }
+  .hero-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.75rem;
+  }
+  .hero-bio {
+    font-size: 16px;
+    color: var(--mid);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--mid);
+    background: transparent;
+  }
+
+  /* ── ABOUT ── */
+  .about-body {
+    font-size: 16px;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+  .about-body p + p { margin-top: 1.25rem; }
+  .about-body a { color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+  /* ── WORK ── */
+  .work-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .work-item:last-child { border-bottom: none; }
+  .work-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+  .work-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .work-label {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .work-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .work-stack {
+    font-size: 12px;
+    color: var(--faint);
+    font-family: 'Inter', sans-serif;
+  }
+  .confidential {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── WRITING ── */
+  .writing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 540px) { .writing-grid { grid-template-columns: 1fr; } }
+  .writing-card {
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.15s;
+  }
+  .writing-card:hover { border-color: var(--blue); }
+  .writing-date { font-size: 11px; color: var(--faint); margin-bottom: 6px; }
+  .writing-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .writing-desc { font-size: 12px; color: var(--mid); line-height: 1.55; }
+
+  /* ── COFFEE CHAT ── */
+  .chat-block {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    padding: 1.5rem 1.75rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .chat-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .chat-body { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 1rem; }
+  .chat-topics { list-style: none; margin-bottom: 1.25rem; }
+  .chat-topics li {
+    font-size: 13px;
+    color: var(--mid);
+    padding: 3px 0 3px 1rem;
+    position: relative;
+  }
+  .chat-topics li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 11px;
+    top: 5px;
+  }
+  .btn {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 8px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--blue); color: #fff; }
+
+  /* ── CONTACT ── */
+  .contact-line { font-size: 15px; color: var(--mid); margin-bottom: 0.5rem; }
+  .contact-line a { color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    .container { padding: 0 1.25rem; }
+    section { padding: 3.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Architha A. Murthy</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#chat">Coffee chat</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-question">
+      What happens when a city signs a data-centre deal without knowing <em>what it's actually agreeing to?</em>
+    </p>
+    <p class="hero-name">Architha A. Murthy — Bangalore</p>
+    <p class="hero-bio">
+      I build AI tools that help decision-makers understand what they're signing up for. Currently working on enterprise AI automation at Permevo and climate-disease modeling at IIT Delhi. Thinking about tech diplomacy, data sovereignty, and what governance looks like when the rules haven't been written yet.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">AI systems</span>
+      <span class="tag">LLM orchestration</span>
+      <span class="tag">Tech diplomacy</span>
+      <span class="tag">Data sovereignty</span>
+      <span class="tag">AI governance</span>
+      <span class="tag">Public health modeling</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="eyebrow">About</p>
+    <div class="about-body">
+      <p>I came to AI through a seminar on tech diplomacy at university, reading about the Edward Snowden case, the OCAP framework for Indigenous data sovereignty, and Houthi threats to disrupt the undersea cables that carry the world's internet. The question that stuck with me: who gets to write the rules for infrastructure this consequential?</p>
+      <p>That question led me into data science, then into building AI systems, then into researching how climate data and disease spread interact in ways that outpace policy. My work sits at the edge where technical systems meet decisions that affect people who never asked to be governed by them.</p>
+      <p>I work remotely as an AI Solution Analyst at <a href="#">Permevo Inc.</a> (Princeton) and as a Data Researcher at IIT Delhi. Before that, I spent two months on the Gen AI R&amp;D team at Affine, building multi-agent pipelines with Azure OpenAI.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <p class="eyebrow">Selected work</p>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <span class="work-title">RFP Intelligence Platform</span>
+        <span class="work-label">2026</span>
+        <span class="confidential">Architecture only</span>
+      </div>
+      <p class="work-desc">End-to-end AI platform for a consulting team's proposal workflows. Multi-agent architecture automates requirement extraction, compliance scoring, and proposal support — reducing manual review effort and improving consistency across bids. Designed with human-in-the-loop checkpoints at every decision gate.</p>
+      <p class="work-stack">Claude Code · MCP integrations · Google Cloud · multi-agent LLM orchestration</p>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <span class="work-title">Outreach Intelligence Pipeline</span>
+        <span class="work-label">2026 · In testing</span>
+        <span class="confidential">Architecture only</span>
+      </div>
+      <p class="work-desc">Automated lead generation system that scrapes intent signals from web and social sources, scores them with an LLM, and surfaces a ranked list of high-quality prospects — all pending human approval before any message is sent. Runs as a cron job. Early hit-rate tracking ahead of traditional manual search.</p>
+      <p class="work-stack">Apify · Python · LLM scoring · human-in-the-loop approval · Google Cloud</p>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <span class="work-title">AI Water Watch</span>
+        <span class="work-label">2025 · Prototype</span>
+      </div>
+      <p class="work-desc">Dashboard examining the relationship between data-centre expansion and regional water stress across five U.S. states. Supports natural-language queries and produces data visualisations or short policy summaries. Built to ask: what are local officials agreeing to when they approve new data-centre infrastructure?</p>
+      <p class="work-stack">Python · Gemini API · data visualisation · policy modeling</p>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <span class="work-title">Groundwater Decision-Support System</span>
+        <span class="work-label">2024–25 · Biome Environmental Trust</span>
+      </div>
+      <p class="work-desc">Co-developed a system for groundwater management integrating unstructured data, predictive aquifer zone modeling, and a Streamlit interface. Capstone project under CRISP-DM methodology.</p>
+      <p class="work-stack">Python · QGIS · Streamlit · CRISP-DM · geospatial modeling</p>
+    </div>
+
+    <div class="work-item">
+      <div class="work-meta">
+        <span class="work-title">Climate-Disease Hotspot Modeling</span>
+        <span class="work-label">2025 · IIT Delhi</span>
+      </div>
+      <p class="work-desc">Disease hotspot detection models for climate-sensitive vectors. Pipeline redesign cut processing time by 20%. Findings presented at a global symposium and used to inform public health policy recommendations.</p>
+      <p class="work-stack">VECTRI · Python · QGIS · geospatial analysis</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing">
+  <div class="container">
+    <p class="eyebrow">Writing</p>
+    <div class="writing-grid">
+
+      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/techplomacy" target="_blank">
+        <p class="writing-date">Oct 2024</p>
+        <p class="writing-title">TechPlomacy 2.0 Summit</p>
+        <p class="writing-desc">Notes from a summit at the intersection of technology and international diplomacy.</p>
+      </a>
+
+      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study" target="_blank">
+        <p class="writing-date">Oct 2025</p>
+        <p class="writing-title">When Climate and Mosquitoes Adapt Faster than Policy</p>
+        <p class="writing-desc">On the gap between ecological reality and the pace of institutional response.</p>
+      </a>
+
+      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/beyond-the-space-race" target="_blank">
+        <p class="writing-date">Jan 2025</p>
+        <p class="writing-title">Beyond the Space Race</p>
+        <p class="writing-desc">What the new era of commercial space infrastructure means for sovereignty and governance.</p>
+      </a>
+
+      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/a-zero-backend-case-study" target="_blank">
+        <p class="writing-date">May 2025</p>
+        <p class="writing-title">A Zero-Backend Case Study</p>
+        <p class="writing-desc">Building production-grade tooling without traditional server infrastructure.</p>
+      </a>
+
+      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/regression-model-to-forecast-carbon-emissions-in-the-united-states-us-using-macroeconomic-indicato" target="_blank">
+        <p class="writing-date">Mar 2025</p>
+        <p class="writing-title">Forecasting Carbon Emissions from Macroeconomic Indicators</p>
+        <p class="writing-desc">Regression model examining the relationship between economic activity and US carbon output.</p>
+      </a>
+
+      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/the-architecture-of-choice" target="_blank">
+        <p class="writing-date">Nov 2025</p>
+        <p class="writing-title">The Architecture of Choice</p>
+        <p class="writing-desc">On how the systems we build quietly encode the decisions we don't want to make explicitly.</p>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE CHAT -->
+<section id="chat">
+  <div class="container">
+    <p class="eyebrow">Coffee chat</p>
+    <div class="chat-block">
+      <p class="chat-heading">I'm running a series of 20-minute conversations.</p>
+      <p class="chat-body">I'm talking to researchers, policymakers, city planners, and builders who work at the intersection of AI systems and real-world institutions. I ask five questions and write up a short summary (with your permission). If you're thinking about any of these, let's talk:</p>
+      <ul class="chat-topics">
+        <li>What AI infrastructure decisions are being made without enough technical literacy?</li>
+        <li>Where does data sovereignty actually break down in practice?</li>
+        <li>What does good human-in-the-loop design look like for high-stakes systems?</li>
+        <li>What would a "tech diplomat" actually do, and who trains them?</li>
+        <li>How do you write governance rules for technology that moves faster than legislation?</li>
+      </ul>
+      <a href="mailto:am.archithaa@gmail.com?subject=Coffee chat" class="btn">Request a conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <p class="contact-line">Email: <a href="mailto:am.archithaa@gmail.com">am.archithaa@gmail.com</a></p>
+    <p class="contact-line">GitHub: <a href="https://github.com/archithaa" target="_blank">github.com/archithaa</a></p>
+    <p class="contact-line">LinkedIn: <a href="#" target="_blank">https://www.linkedin.com/in/architha-a-murthy/</a></p>
+    <p class="contact-line">Based in Bangalore, India · Available for fellowships, research collaborations, and conversations.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Architha A. Murthy
+</footer>
+
+</body>
+</html>
