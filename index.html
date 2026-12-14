@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@500;700&family=Montserrat:wght@400;500;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Montserrat:wght@400;500;600;900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#2a2826;--soft:#6b6660;--sun:#e2ae2f;--sage:#9db094;--sage-d:#5f7a55;--sage-l:#eef2ea;--sun-l:#fbf3df;--paper:#f8f2e8;--line:#e7e2da;--acc:var(--sun);--acc-l:var(--sun-l)}
@@ -138,14 +138,30 @@ nav a:hover,nav a[aria-current]{background:var(--acc-l)}
 
 <style>
 .about .wrap{display:grid;gap:clamp(32px,6vw,80px);grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.about .wrap{grid-template-columns:5fr 7fr}}
+@media(min-width:900px){#about .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)!important;align-items:start}}
+.note{position:relative;padding:clamp(46px,6vw,60px) clamp(26px,4vw,48px) clamp(32px,4vw,44px);color:var(--ink);border-radius:2px;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),repeating-linear-gradient(180deg,transparent 0 33px,rgba(168,134,79,.12) 33px 34px),#fbf6ea;
+ box-shadow:0 1px 2px rgba(28,27,26,.08),0 14px 30px -8px rgba(28,27,26,.18);transform:rotate(-1.2deg);transform-origin:50% 0;
+ transition:transform .6s cubic-bezier(.22,.61,.36,1),box-shadow .6s}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;background:linear-gradient(135deg,#efe4cc 50%,rgba(0,0,0,.06) 50%,transparent 70%);box-shadow:-2px -2px 4px rgba(28,27,26,.06)}
+.note:hover{transform:rotate(0) translateY(-4px);box-shadow:0 1px 2px rgba(28,27,26,.08),0 26px 40px -10px rgba(28,27,26,.22)}
+.note .pin{position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#f4e2bd,var(--gold) 55%,#6f5733);box-shadow:2px 4px 4px rgba(0,0,0,.3)}
+.note .pin::after{content:"";position:absolute;left:50%;top:13px;width:2px;height:6px;margin-left:-1px;background:linear-gradient(#6f5733,transparent);opacity:.6}
+.note .quote{color:var(--ink);margin-top:0}
+.note .lede{color:var(--soft);margin:0}
+/* arrives like it's being pinned up */
+.note.arrive{animation:pinIn .9s cubic-bezier(.22,.61,.36,1) both}
+.note.arrive .pin{animation:pinPress .9s ease both}
+@keyframes pinIn{0%{opacity:0;transform:translateY(-26px) rotate(-6deg)}60%{opacity:1;transform:translateY(2px) rotate(.6deg)}100%{transform:rotate(-1.2deg)}}
+@keyframes pinPress{0%,55%{transform:scale(1.5) translateY(-6px);box-shadow:6px 12px 10px rgba(0,0,0,.18)}75%{transform:scale(.9)}100%{transform:none}}
+@media(max-width:600px){.note{transform:rotate(-.6deg)}}
 .lede{font-size:clamp(19px,2.2vw,23px);line-height:1.5;font-weight:500}
 .quote{font-size:clamp(34px,4.6vw,56px);line-height:1.15;margin:0 0 .7em}
 </style>
 <section class="about" id="about">
   <div class="wrap">
     <h2>My mission</h2>
-    <div>
+    <div class="note" id="note"><span class="pin" aria-hidden="true"></span>
       <p class="quote script">Life's greatest joy is to give and to take: to teach what I know, and to learn what I don't.</p>
       <p class="lede">I'm an AI Solution Analyst at Permevo. I build AI tools, research AI policy, help small businesses in Bangalore use AI, and draw faces by hand.</p>
     </div>
@@ -495,8 +511,6 @@ dialog.zoom img{aspect-ratio:auto;object-fit:contain;max-height:62vh;background:
       <p style="margin-top:16px;font-size:18px">I'm always up for a conversation about AI, art, ideas, or what this moment means for the world.</p>
       <div class="ctas">
         <a class="btn main" href="https://www.linkedin.com/in/architha-a-murthy/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-        <a class="btn" href="https://www.instagram.com/archeetha.studio/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn" href="https://archithaaa.wixsite.com/likewater" target="_blank" rel="noopener">Blog</a>
       </div>
     </div>
   </div>
@@ -541,21 +555,21 @@ dialog img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 1
  background-image:linear-gradient(90deg,transparent 40px,rgba(196,120,110,.35) 40px 41px,transparent 41px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(120,140,170,.22) 31px 32px);background-position:0 0,0 16px}
 .pg.l{border-radius:4px 0 0 4px;box-shadow:inset -28px 0 30px -22px rgba(0,0,0,.28)}
 .pg.r{border-radius:0 4px 4px 0;box-shadow:inset 28px 0 30px -22px rgba(0,0,0,.28)}
-.pg .in{height:100%;overflow:hidden;font:400 23px/32px Caveat,cursive;color:#2b2a33}
+.pg .in{height:100%;overflow:hidden;font:400 23px/32px "Dancing Script",cursive;color:#2b2a33}
 .pg .in p{margin:0 0 32px;max-width:none}
-.pg .in h4{font:600 25px/32px Caveat,cursive;margin:0;color:#3a3550}
-.pg .date{font:600 20px/32px Caveat,cursive;color:var(--gold);margin:0}
-.pg .ttl{font:600 34px/64px Caveat,cursive;margin:0;color:#1e1d27}
+.pg .in h4{font:600 25px/32px "Dancing Script",cursive;margin:0;color:#3a3550}
+.pg .date{font:600 20px/32px "Dancing Script",cursive;color:var(--gold);margin:0}
+.pg .ttl{font:600 34px/64px "Dancing Script",cursive;margin:0;color:#1e1d27}
 .pg .soon{color:#9a948a}
 .pg .soon a{color:#3a3550}
-.pg .num{position:absolute;bottom:14px;font:400 16px Caveat,cursive;color:#9a948a}
+.pg .num{position:absolute;bottom:14px;font:400 16px "Dancing Script",cursive;color:#9a948a}
 .pg.l .num{left:24px}.pg.r .num{right:24px}
 .photo{height:100%;display:grid;place-items:center;align-content:center;gap:18px}
 .photo .snap{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.18);transform:rotate(-2.5deg);max-width:86%}
 .photo .snap img{max-height:min(440px,48dvh);width:auto;max-width:100%;object-fit:cover}
 .photo .snap::before,.photo .snap::after{content:"";position:absolute;width:90px;height:26px;background:rgba(232,220,190,.75);top:-12px}
 .photo .snap::before{left:-14px;transform:rotate(-28deg)}.photo .snap::after{right:-14px;transform:rotate(24deg)}
-.photo .cap{font:600 24px Caveat,cursive;color:#3a3550;text-align:center}
+.photo .cap{font:600 24px "Dancing Script",cursive;color:#3a3550;text-align:center}
 .blank{height:100%}
 .leaf2{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;z-index:5;pointer-events:none}
 .leaf2 .face{position:absolute;inset:0;backface-visibility:hidden}
@@ -943,6 +957,8 @@ let rz;addEventListener('resize',()=>{if(!dlg2.open)return;clearTimeout(rz);rz=s
    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))turn(dx<0?i+1:i-1)});
  layout();if(document.fonts)document.fonts.ready.then(layout);addEventListener('load',layout);
  const c3RO=new ResizeObserver(()=>{if(Math.abs(stage.clientWidth-W)>1)layout()});c3RO.observe(stage);}
+/* ---------- mission note: pinned up as it comes into view ---------- */
+{const n=$('#note');if(!reduce){n.style.opacity='0';const nIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){n.style.opacity='';n.classList.add('arrive');nIO.disconnect()}},{threshold:.35});nIO.observe(n)}}
 /* ---------- zoom on scroll ---------- */
 if(!reduce){
   const zs=[...document.querySelectorAll('.item figure,.gallery .art,.contact .wrap>img')];
@@ -979,7 +995,7 @@ html{overflow-x:clip}
 .links{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
 .creds span+span{margin-top:2px}
 .hero .wrap,.about .wrap,.biz .wrap,.ask .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(320px,440px) minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.biz .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.ask .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(320px,440px) minmax(0,1fr)}.biz .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.ask .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
 @media(min-width:760px){.contact .wrap{grid-template-columns:auto minmax(0,1fr)}}
 /* quiet-luxury pass */
 :root{--ink:#1c1b1a;--soft:#77716a;--gold:#a8864f;--sun:#a8864f;--sun-l:#faf8f4;--sage-l:#faf8f4;--paper:#f6f3ee;--line:#e9e4dc;--acc:var(--gold);--acc-l:#f6f3ee}
