@@ -173,15 +173,29 @@ nav a:hover,nav a[aria-current]{background:var(--acc-l)}
 <section class="work" id="work" data-for="teach">
   <div class="wrap">
     <h2>What I do</h2>
-    <div class="cols">
-      <div class="col"><h3>Build</h3><p>Messy business problems, turned into working AI tools, quickly.</p>
-        <ul class="tags"><li>Lead-intelligence pipelines</li><li>Bid and RFP analysis</li><li>Meeting-to-progress automation</li><li>Live client demos</li></ul></div>
-      <div class="col"><h3>Research</h3><p>The gap between what governments promise on AI and what they deliver.</p>
-        <p class="proj"><b>CivicBob</b>, prioritising civic complaints in Bengaluru, built with IBM Bob. <span class="links"><a class="ul" href="https://github.com/archithaa/CivicBob" target="_blank" rel="noopener">See the code</a><a class="ul" href="https://lnkd.in/p/gC8qcafx" target="_blank" rel="noopener">Watch the demo</a></span></p>
-        <ul class="tags"><li>India AI Watch: state-level AI tracker</li></ul></div>
-      <div class="col"><h3>Create</h3><p>Human faces, by hand.</p>
-        <ul class="tags"><li>Pencil</li><li>Ink</li><li>Paint</li><li>Coffee</li></ul>
-        <p class="proj"><a class="ul" href="#art">See the portraits</a></p></div>
+    <div class="cube3-ui">
+      <div class="cube3-tabs" role="tablist" aria-label="What I do">
+        <button type="button" role="tab" data-i="0" aria-selected="true">Build</button><button type="button" role="tab" data-i="1" aria-selected="false">Research</button><button type="button" role="tab" data-i="2" aria-selected="false">Create</button>
+      </div>
+      <div class="cube3-stage" id="c3stage">
+        <div class="cube3" id="cube3">
+          <div role="group" class="face3 f-build" data-k="0" aria-label="Build"><div class="tfield" id="tfield" aria-hidden="true"></div>
+            <h3>Build</h3><p class="lead">Messy business problems, turned into working AI tools, quickly.</p>
+            <ul class="tags"><li>Lead-intelligence pipelines</li><li>Bid and RFP analysis</li><li>Meeting-to-progress automation</li><li>Live client demos</li></ul>
+          </div>
+          <div role="group" class="face3 f-research" data-k="1" aria-label="Research"><h3>Research</h3><p class="lead">The gap between what governments promise on AI and what they deliver.</p>
+            <p class="proj"><b>CivicBob</b>, prioritising civic complaints in Bengaluru, built with IBM Bob. <span class="links"><a class="ul" href="https://github.com/archithaa/CivicBob" target="_blank" rel="noopener">See the code</a><a class="ul" href="https://lnkd.in/p/gC8qcafx" target="_blank" rel="noopener">Watch the demo</a></span></p>
+            <ul class="tags"><li>India AI Watch: state-level AI tracker</li></ul></div>
+          <div role="group" class="face3 f-create" data-k="2" aria-label="Create">
+            <div class="fan" aria-hidden="true"><img src="img/art-violet.webp" alt="" draggable="false"><img src="img/art-self-portrait.webp" alt="" draggable="false"><img src="img/art-flower-crown.webp" alt="" draggable="false"></div>
+            <h3>Create</h3><p class="lead">Human faces, by hand.</p>
+            <ul class="tags"><li>Pencil</li><li>Ink</li><li>Paint</li><li>Coffee</li></ul>
+            <p class="proj"><a class="ul" href="#art">See the portraits</a></p>
+          </div>
+          <div class="face3 f-blank" data-k="3" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="cube3-nav"><button type="button" id="c3prev" aria-label="Turn back">&#8592;</button><span id="c3hint">Swipe or tap the arrow to turn</span><button type="button" id="c3next" aria-label="Turn to the next side">&#8594;</button></div>
     </div>
     <div class="hl"><h3>Highlights</h3><div class="creds">
       <div><b>University Gold Medal</b><span>B.Sc. Data Science &amp; Analytics, Jain University</span><span>M.S. Data Science, CHRIST University</span></div>
@@ -581,6 +595,46 @@ dialog img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 1
     <div class="d-bar"><button type="button" id="dPrev" aria-label="Previous page">&#8592;</button><span id="dPos" aria-live="polite"></span><button type="button" id="dNext" aria-label="Next page">&#8594;</button></div>
   </div>
 </dialog>
+<style id="work-cards">
+/* the turning cube */
+.cube3-ui{margin-top:clamp(28px,4vw,48px);display:grid;gap:16px;justify-items:center}
+.cube3-tabs{display:flex;gap:4px;border:1px solid var(--line);padding:3px;border-radius:2px}
+.cube3-tabs button{border:0;background:none;font:500 15px var(--sans);padding:9px 18px;min-height:42px;cursor:pointer;color:var(--soft);border-radius:2px}
+.cube3-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.cube3-stage{width:min(720px,100%);perspective:1800px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.cube3-stage img{-webkit-user-drag:none}
+.cube3{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.3,1)}
+.face3{position:absolute;inset:0;backface-visibility:hidden;border:10px solid #1c1b1a;border-radius:18px;padding:clamp(22px,3.4vw,38px);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.face3::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),rgba(28,27,26,.07) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px) calc(66.66% - 1px),rgba(28,27,26,.07) calc(66.66% - 1px) calc(66.66% + 1px),transparent calc(66.66% + 1px)),linear-gradient(180deg,transparent calc(33.33% - 1px),rgba(28,27,26,.07) calc(33.33% - 1px) calc(33.33% + 1px),transparent calc(33.33% + 1px) calc(66.66% - 1px),rgba(28,27,26,.07) calc(66.66% - 1px) calc(66.66% + 1px),transparent calc(66.66% + 1px))}
+.face3>*{position:relative}
+.face3 h3{font:500 clamp(30px,3.2vw,40px)/1.05 var(--sans);letter-spacing:-.02em;margin:0}
+.face3 .lead{margin:0;font-size:17px;color:var(--soft);max-width:36ch}
+.face3 .tags{margin-top:4px}
+.face3 .proj{margin:0;font-size:15px;max-width:52ch}
+.face3 .proj .links{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
+.f-research{background:#fff;justify-content:center}
+.face3 .tfield{position:absolute!important;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.tfield b{position:absolute;border-radius:4px;opacity:.38}
+.tfield b.clr{animation:tclr .55s ease forwards}
+@keyframes tclr{0%,35%{opacity:.9;background:#fff!important}100%{opacity:0}}
+.f-build>*:not(.tfield){z-index:1}
+.f-build{justify-content:center}}
+.f-build{background:#eef2ea}
+.f-create{background:radial-gradient(circle at 12% 18%,rgba(217,165,171,.4),transparent 40%),radial-gradient(circle at 88% 22%,rgba(156,183,201,.4),transparent 42%),radial-gradient(circle at 78% 88%,rgba(168,134,79,.28),transparent 44%),radial-gradient(circle at 18% 86%,rgba(125,146,115,.3),transparent 42%),#fff}
+.f-blank{background:#a8864f}
+.fan{position:relative;height:150px;margin:0 0 4px}
+.fan img{position:absolute;left:50%;top:6px;width:96px;height:124px;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.18);transform-origin:50% 120%;transition:transform .7s cubic-bezier(.3,1.4,.5,1) .3s}
+.fan img:nth-child(1){transform:translateX(-50%) rotate(-6deg)}.fan img:nth-child(2){transform:translateX(-50%)}.fan img:nth-child(3){transform:translateX(-50%) rotate(6deg)}
+.f-create.now .fan img:nth-child(1){transform:translateX(-118%) rotate(-14deg)}
+.f-create.now .fan img:nth-child(3){transform:translateX(18%) rotate(14deg)}
+.f-create.now .fan img:nth-child(2){transform:translateX(-50%) translateY(-6px)}
+.cube3-nav{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--soft)}
+.cube3-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:#fff;font-size:18px;cursor:pointer;color:var(--ink)}
+.cube3-nav button:disabled{opacity:.3;cursor:default}
+@media(max-width:600px){.face3{border-width:8px;border-radius:14px}.cube3-tabs button{padding:9px 14px}}
+@media (prefers-reduced-motion:reduce){.cube3{transition:none}.fan img{transition:none}.fig .gap{stroke-dashoffset:0}.fig .gapt{opacity:1}}
+</style>
+
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -837,6 +891,58 @@ let rz;addEventListener('resize',()=>{if(!dlg2.open)return;clearTimeout(rz);rz=s
  addEventListener('load',fit);
  const nameRO=new ResizeObserver(fit);nameRO.observe(n);
  setTimeout(fit,600);setTimeout(fit,1800);}
+/* ---------- Build side: Tetris falling across the whole side ---------- */
+{const field=$('#tfield'),CELL=28,GAP=3,COL={O:'#a8864f',I:'#7fa3bd',L:'#7d9273',J:'#d9a5ab'};
+ let C=0,R=0,ox=0,fixed=[],queue=[],cur=null,timer=null,run=false;
+ // blocks that tile two rows exactly: O (2 wide), two I's (4 wide), L+J (4 wide)
+ const BLOCKS={O:[['O',[[0,0],[1,0],[0,1],[1,1]]]],II:[['I',[[0,1],[1,1],[2,1],[3,1]]],['I',[[0,0],[1,0],[2,0],[3,0]]]],LJ:[['L',[[0,0],[0,1],[1,1],[2,1]]],['J',[[1,0],[2,0],[3,0],[3,1]]]]};
+ function size(){const w=field.clientWidth,h=field.clientHeight;C=Math.floor((w-12)/CELL);if(C%2)C--;R=Math.floor((h-8)/CELL);ox=Math.round((w-C*CELL)/2)}
+ function plan(){const out=[];let x=0;const blocks=[];
+   while(x<C){const room=C-x;const pick=room>=4&&Math.random()<.6?(Math.random()<.5?'II':'LJ'):'O';blocks.push([pick,x]);x+=pick==='O'?2:4}
+   blocks.sort(()=>Math.random()-.5);
+   for(const [k,bx] of blocks)for(const [t,cells] of BLOCKS[k])out.push({t,cells:cells.map(([cx,cy])=>[bx+cx,R-2+cy])});
+   return out}
+ const cellHTML=(x,y,c,cls='')=>`<b class="${cls}" style="left:${ox+x*CELL}px;top:${y*CELL+4}px;width:${CELL-GAP}px;height:${CELL-GAP}px;background:${c}"></b>`;
+ function draw(){let h=fixed.map(f=>cellHTML(f.x,f.y,f.c)).join('');
+   if(cur)h+=cur.cells.map(([x,y])=>{const yy=y-cur.lift;return yy>=0?cellHTML(x,yy,COL[cur.t]):''}).join('');field.innerHTML=h}
+ function next(){if(!queue.length){clear();return}cur=queue.shift();cur.lift=Math.min(...cur.cells.map(c=>c[1]))+2;fall()}
+ function fall(){if(!run)return;if(cur.lift>0){cur.lift--;draw();timer=setTimeout(fall,55);return}
+   cur.cells.forEach(([x,y])=>fixed.push({x,y,c:COL[cur.t]}));cur=null;draw();timer=setTimeout(next,160)}
+ function clear(){field.querySelectorAll('b').forEach(b=>b.classList.add('clr'));
+   timer=setTimeout(()=>{fixed=[];draw();queue=plan();if(run)timer=setTimeout(next,500)},600)}
+ function start(){size();if(!C)return;fixed=[];queue=plan();run=true;next()}
+ function stop(){run=false;clearTimeout(timer);cur=null}
+ if(reduce){size();plan().forEach(p=>p.cells.forEach(([x,y])=>fixed.push({x,y,c:COL[p.t]})));draw()}
+ else{const tIO=new IntersectionObserver(es=>{const v=es[0].isIntersecting&&field.closest('.face3').classList.contains('now');if(v&&!run)start();else if(!v&&run)stop()},{threshold:.3});tIO.observe(field);
+   window.tetrisWake=()=>{const on=field.closest('.face3').classList.contains('now');if(on&&!run)start();if(!on&&run)stop()};}
+}
+/* ---------- What I do: a cube that turns ---------- */
+{const stage=$('#c3stage'),cube=$('#cube3'),faces=[...cube.querySelectorAll('.face3')],tabs=$$('.cube3-tabs button');
+ let i=0,W=0,H=0;
+ function layout(){W=stage.clientWidth;
+   faces.forEach(f=>{f.style.position='relative';f.style.transform='none';f.style.height='auto'});
+   H=Math.max(...faces.slice(0,3).map(f=>f.offsetHeight));
+   faces.forEach((f,k)=>{f.style.position='absolute';f.style.height=H+'px';f.style.transform=`rotateY(${k*90}deg) translateZ(${W/2}px)`});
+   cube.style.height=stage.style.height=H+'px';turn(i,true)}
+ function turn(n,instant){i=Math.max(0,Math.min(2,n));
+   if(instant){cube.style.transition='none'}
+   cube.style.transform=`translateZ(${-W/2}px) rotateY(${-i*90}deg)`;
+   if(instant){void cube.offsetWidth;cube.style.transition=''}
+   faces.forEach((f,k)=>{const on=k===i;f.classList.toggle('now',on);if(k<3){f.inert=!on;f.setAttribute('aria-hidden',!on)}});
+   tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+   $('#c3prev').disabled=i===0;$('#c3next').disabled=i===2;
+   if(window.tetrisWake)setTimeout(tetrisWake,instant?0:450);
+   }
+ tabs.forEach(t=>t.onclick=()=>turn(+t.dataset.i));
+ $('#c3prev').onclick=()=>turn(i-1);$('#c3next').onclick=()=>turn(i+1);
+ $('.cube3-tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){turn(i+1);tabs[i].focus()}if(e.key==='ArrowLeft'){turn(i-1);tabs[i].focus()}});
+ let sx=null,sy=null;
+ const inStage=e=>{const r=stage.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
+ addEventListener('pointerdown',e=>{if(inStage(e)){sx=e.clientX;sy=e.clientY}else sx=null});
+ addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))turn(dx<0?i+1:i-1)});
+ layout();if(document.fonts)document.fonts.ready.then(layout);addEventListener('load',layout);
+ const c3RO=new ResizeObserver(()=>{if(Math.abs(stage.clientWidth-W)>1)layout()});c3RO.observe(stage);}
 /* ---------- zoom on scroll ---------- */
 if(!reduce){
   const zs=[...document.querySelectorAll('.item figure,.gallery .art,.contact .wrap>img')];
