@@ -1,450 +1,910 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="teach">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Architha A. Murthy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architha A Murthy · AI builder, researcher, portrait artist</title>
+<meta name="description" content="Architha A Murthy builds AI tools, researches AI policy, draws portraits by hand, and helps small businesses in Bangalore use AI.">
+<meta property="og:title" content="Architha A Murthy">
+<meta property="og:description" content="AI builder, researcher in tech and governance, portrait artist. Bangalore, India.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://archithaa.github.io/">
+<meta property="og:image" content="https://archithaa.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://archithaa.github.io/">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Dancing+Script:wght@500;700&family=Montserrat:wght@400;500;600;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: #F8F7F4;
-    --ink: #1A1A18;
-    --mid: #5A5A56;
-    --faint: #9A9A96;
-    --rule: #E0DDD6;
-    --blue: #1B3A6B;
-    --blue-light: #EBF0F8;
-  }
-
-  html { font-size: 16px; scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', sans-serif;
-    font-weight: 400;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: var(--bg);
-    border-bottom: 1px solid var(--rule);
-    padding: 0 2rem;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .nav-name {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mid);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-  .nav-links a:hover { color: var(--ink); }
-
-  /* ── LAYOUT ── */
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  section { padding: 5rem 0; }
-  section + section { border-top: 1px solid var(--rule); }
-
-  .eyebrow {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--faint);
-    margin-bottom: 2rem;
-  }
-
-  /* ── HERO ── */
-  #hero {
-    padding-top: 9rem;
-    padding-bottom: 5rem;
-  }
-  .hero-question {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2rem, 5vw, 3rem);
-    line-height: 1.2;
-    color: var(--ink);
-    margin-bottom: 2.5rem;
-    font-style: italic;
-  }
-  .hero-question em {
-    font-style: normal;
-    color: var(--blue);
-  }
-  .hero-name {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--mid);
-    margin-bottom: 0.75rem;
-  }
-  .hero-bio {
-    font-size: 16px;
-    color: var(--mid);
-    max-width: 520px;
-    line-height: 1.75;
-    margin-bottom: 2rem;
-  }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag {
-    font-size: 12px;
-    padding: 4px 12px;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    color: var(--mid);
-    background: transparent;
-  }
-
-  /* ── ABOUT ── */
-  .about-body {
-    font-size: 16px;
-    color: var(--mid);
-    line-height: 1.8;
-  }
-  .about-body p + p { margin-top: 1.25rem; }
-  .about-body a { color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
-
-  /* ── WORK ── */
-  .work-item {
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .work-item:last-child { border-bottom: none; }
-  .work-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
-  .work-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.2rem;
-    color: var(--ink);
-  }
-  .work-label {
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-  .work-desc {
-    font-size: 14px;
-    color: var(--mid);
-    line-height: 1.7;
-    margin-bottom: 8px;
-  }
-  .work-stack {
-    font-size: 12px;
-    color: var(--faint);
-    font-family: 'Inter', sans-serif;
-  }
-  .confidential {
-    display: inline-block;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--blue);
-    background: var(--blue-light);
-    padding: 2px 8px;
-    border-radius: 2px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-
-  /* ── WRITING ── */
-  .writing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-  }
-  @media (max-width: 540px) { .writing-grid { grid-template-columns: 1fr; } }
-  .writing-card {
-    padding: 1.25rem;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    text-decoration: none;
-    display: block;
-    transition: border-color 0.15s;
-  }
-  .writing-card:hover { border-color: var(--blue); }
-  .writing-date { font-size: 11px; color: var(--faint); margin-bottom: 6px; }
-  .writing-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1rem;
-    color: var(--ink);
-    line-height: 1.35;
-    margin-bottom: 6px;
-  }
-  .writing-desc { font-size: 12px; color: var(--mid); line-height: 1.55; }
-
-  /* ── COFFEE CHAT ── */
-  .chat-block {
-    background: var(--blue-light);
-    border-left: 3px solid var(--blue);
-    padding: 1.5rem 1.75rem;
-    border-radius: 0 4px 4px 0;
-  }
-  .chat-heading {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.3rem;
-    color: var(--ink);
-    margin-bottom: 0.5rem;
-  }
-  .chat-body { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 1rem; }
-  .chat-topics { list-style: none; margin-bottom: 1.25rem; }
-  .chat-topics li {
-    font-size: 13px;
-    color: var(--mid);
-    padding: 3px 0 3px 1rem;
-    position: relative;
-  }
-  .chat-topics li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-    font-size: 11px;
-    top: 5px;
-  }
-  .btn {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--blue);
-    border: 1px solid var(--blue);
-    padding: 8px 20px;
-    border-radius: 2px;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-  }
-  .btn:hover { background: var(--blue); color: #fff; }
-
-  /* ── CONTACT ── */
-  .contact-line { font-size: 15px; color: var(--mid); margin-bottom: 0.5rem; }
-  .contact-line a { color: var(--blue); text-decoration: none; border-bottom: 1px solid currentColor; }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 2rem;
-    text-align: center;
-    font-size: 12px;
-    color: var(--faint);
-    border-top: 1px solid var(--rule);
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 600px) {
-    nav { padding: 0 1.25rem; }
-    .nav-links { gap: 1.25rem; }
-    .container { padding: 0 1.25rem; }
-    section { padding: 3.5rem 0; }
-  }
+:root{color-scheme:light;--bg:#fff;--ink:#2a2826;--soft:#6b6660;--sun:#e2ae2f;--sage:#9db094;--sage-d:#5f7a55;--sage-l:#eef2ea;--sun-l:#fbf3df;--paper:#f8f2e8;--line:#e7e2da;--acc:var(--sun);--acc-l:var(--sun-l)}
+[data-mode=learn]{--acc:var(--sage);--acc-l:var(--sage-l)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05}
+h2{font-weight:900;font-size:clamp(34px,6vw,56px);letter-spacing:-.02em}
+h3{font-weight:600;font-size:18px;line-height:1.3}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.script{font-family:"Dancing Script",cursive;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,10vw,120px) 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;font:600 15px Montserrat,sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.main{background:var(--ink);color:#fff}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.ul{text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[data-mode=teach] [data-for=learn],[data-mode=learn] [data-for=teach]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+
 </head>
 <body>
 
-<nav>
-  <a href="#" class="nav-name">Architha A. Murthy</a>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#writing">Writing</a></li>
-    <li><a href="#chat">Coffee chat</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<style>
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.logo{font-size:28px;text-decoration:none;flex:none}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{flex:none;padding:10px 12px;font-size:14px;font-weight:500;text-decoration:none;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a[aria-current]{background:var(--acc-l)}
+.mini{display:flex;flex:none;border:1.5px solid var(--ink);border-radius:999px;padding:2px}
+.mini button{border:0;background:none;font:600 13px Montserrat,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:38px;color:var(--ink)}
+.mini button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:760px){header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:6px}.logo{font-size:24px}nav{order:3;margin:0 -6px;width:calc(100% + 12px);justify-content:space-between}nav a{padding:8px 5px;font-size:13px}html{scroll-padding-top:110px}}
+</style>
+<header>
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work" data-for="teach">Work</a><a href="#business" data-for="teach">Business</a><a href="#ask" data-for="teach">Ask</a><a href="#art" data-for="teach">Art</a>
+      <a href="#learnings" data-for="learn">Learnings</a><a href="#passport" data-for="learn">2027</a><a href="#writing" data-for="learn">Writing</a>
+      <a href="#host">Host</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <p class="hero-question">
-      What happens when a city signs a data-centre deal without knowing <em>what it's actually agreeing to?</em>
-    </p>
-    <p class="hero-name">Architha A. Murthy — Bangalore</p>
-    <p class="hero-bio">
-      I build AI tools that help decision-makers understand what they're signing up for. Currently working on enterprise AI automation at Permevo and climate-disease modeling at IIT Delhi. Thinking about tech diplomacy, data sovereignty, and what governance looks like when the rules haven't been written yet.
-    </p>
-    <div class="hero-tags">
-      <span class="tag">AI systems</span>
-      <span class="tag">LLM orchestration</span>
-      <span class="tag">Tech diplomacy</span>
-      <span class="tag">Data sovereignty</span>
-      <span class="tag">AI governance</span>
-      <span class="tag">Public health modeling</span>
+<main id="top">
+<style>
+.hero{position:relative;padding:clamp(24px,4vw,48px) 0 0;overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.name{font-weight:900;font-size:clamp(40px,15vw,212px);letter-spacing:-.045em;line-height:.86;text-transform:uppercase;position:relative;z-index:1;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stage{position:relative;z-index:2;margin:-4vw auto 0;width:min(440px,78vw)}
+.stage img{width:100%;aspect-ratio:820/1230;object-fit:cover}
+.intro{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;padding:8px 0 clamp(48px,7vw,80px)}
+.full{margin:0 0 -10px;font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.2}
+.roles{margin:0;font-size:clamp(17px,1.8vw,20px);font-weight:500;max-width:24ch}
+.roles li{padding:2px 0}
+.roles .where{color:var(--soft);font-weight:400;font-size:15px;margin-top:6px}
+.love{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.love .script{font-size:30px}
+.big{display:flex;border-radius:999px;background:var(--acc-l);padding:4px;transition:background .3s}
+.big button{border:0;background:none;font:700 26px "Dancing Script",cursive;padding:6px 22px;border-radius:999px;cursor:pointer;color:var(--soft);min-height:48px}
+.big button[aria-pressed=true]{background:var(--acc);color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hint{font-size:14px;color:var(--soft);margin:0}
+@media(min-width:900px){
+  .stage{margin-top:-9vw}
+  .hero .wrap{grid-template-columns:1fr minmax(320px,440px) 1fr;align-items:end}
+  .name{grid-column:1/-1}.stage{grid-column:2;width:100%}
+  .intro{grid-column:3;text-align:left;justify-items:start;align-self:center;padding:0 0 0 24px}
+  .ctas,.love{justify-content:flex-start}
+  .side{grid-column:1;grid-row:2;align-self:center;text-align:right;padding-right:24px}
+}
+@media(max-width:899px){.side{display:none}}
+.side p{margin-left:auto;font-size:15px;color:var(--soft);max-width:26ch}
+.leaves{position:absolute;inset:0;z-index:3;pointer-events:none}
+.letters{display:inline-block;white-space:nowrap}
+.letters .ch{display:inline-block;cursor:default;transition:opacity .7s ease,transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*45ms)}
+.letters.blown .ch{opacity:0;transform:translateY(-10px) scale(.94)}
+.stage{transform:scale(var(--grow,1));transform-origin:50% 35%;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.bit{position:absolute;pointer-events:none;display:block}
+.bit svg{width:100%;height:100%;display:block}
+.leaf{position:absolute;left:0;top:0;width:44px;height:44px;padding:6px;border:0;background:none;cursor:pointer;pointer-events:auto;will-change:transform;border-radius:50%}
+.leaf svg{width:100%;height:100%;overflow:visible;transition:transform .25s}
+.leaf:hover svg,.leaf:focus-visible svg{transform:scale(1.35)}
+.leaf .tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.leaf:hover .tip,.leaf:focus-visible .tip{opacity:1}
+</style>
+<div class="hero">
+  <div class="wrap">
+    <h1 class="name"><span class="sr">Architha A Murthy</span><span class="letters" id="letters" aria-hidden="true">Architha</span></h1>
+    <div class="stage">
+      <img src="img/hero.webp" width="820" height="1230" fetchpriority="high" alt="Watercolour painting of Architha smiling, one arm raised in a wave, in a grey turtleneck, flowing grey skirt and black boots, with small leaves drifting around her">
+    </div>
+    <div class="intro">
+      <p class="full">Architha A Murthy</p>
+      <p class="roles">AI builder, researcher and portrait artist in Bangalore</p>
+      <div class="love">
+        <span class="script">I love to</span>
+        <div class="big" role="group" aria-label="Show what I teach or what I learn">
+          <button type="button" data-set="teach" aria-pressed="true">teach</button><button type="button" data-set="learn" aria-pressed="false">learn</button>
+        </div>
+      </div>
+      <div class="ctas">
+        <a class="btn main" href="https://www.linkedin.com/in/architha-a-murthy/" target="_blank" rel="noopener">Say hello on LinkedIn</a>
+      </div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </div>
+  <div class="leaves" id="leaves"></div>
+</div>
+
+<style>
+.about .wrap{display:grid;gap:clamp(32px,6vw,80px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.about .wrap{grid-template-columns:5fr 7fr}}
+.lede{font-size:clamp(19px,2.2vw,23px);line-height:1.5;font-weight:500}
+.quote{font-size:clamp(34px,4.6vw,56px);line-height:1.15;margin:0 0 .7em}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>My mission</h2>
+    <div>
+      <p class="quote script">Life's greatest joy is to give and to take: to teach what I know, and to learn what I don't.</p>
+      <p class="lede">I'm an AI Solution Analyst at Permevo. I build AI tools, research AI policy, help small businesses in Bangalore use AI, and draw faces by hand.</p>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <p class="eyebrow">About</p>
-    <div class="about-body">
-      <p>I came to AI through a seminar on tech diplomacy at university, reading about the Edward Snowden case, the OCAP framework for Indigenous data sovereignty, and Houthi threats to disrupt the undersea cables that carry the world's internet. The question that stuck with me: who gets to write the rules for infrastructure this consequential?</p>
-      <p>That question led me into data science, then into building AI systems, then into researching how climate data and disease spread interact in ways that outpace policy. My work sits at the edge where technical systems meet decisions that affect people who never asked to be governed by them.</p>
-      <p>I work remotely as an AI Solution Analyst at <a href="#">Permevo Inc.</a> (Princeton) and as a Data Researcher at IIT Delhi. Before that, I spent two months on the Gen AI R&amp;D team at Affine, building multi-agent pipelines with Azure OpenAI.</p>
+<!-- ============ TEACH ============ -->
+<style>
+.work{background:var(--sun-l)}
+.cols{display:grid;gap:clamp(24px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:clamp(32px,5vw,56px)}
+.col{border:1px solid var(--line);padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;background:#fff;transition:border-color .3s,transform .3s}
+.col:hover{border-color:var(--acc);transform:translateY(-3px)}
+.col h3{font:700 clamp(36px,3.4vw,46px)/1 "Dancing Script",cursive;margin:0}
+.col>p{margin:0;font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:6px 0 0;list-style:none}
+.tags li{font-size:12px;font-weight:500;letter-spacing:.03em;padding:6px 10px;border:1px solid var(--line);border-radius:2px}
+.proj{font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin:0}
+.proj b{font-weight:600}
+.hl{margin-top:clamp(48px,7vw,80px)}
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 32px;margin-top:16px}
+.creds div{padding:20px 0;border-top:1px solid var(--line)}
+.creds b{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+.creds span{display:block;font-size:13px;color:var(--soft);line-height:1.55}
+</style>
+<section class="work" id="work" data-for="teach">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <div class="cols">
+      <div class="col"><h3>Build</h3><p>Messy business problems, turned into working AI tools, quickly.</p>
+        <ul class="tags"><li>Lead-intelligence pipelines</li><li>Bid and RFP analysis</li><li>Meeting-to-progress automation</li><li>Live client demos</li></ul></div>
+      <div class="col"><h3>Research</h3><p>The gap between what governments promise on AI and what they deliver.</p>
+        <p class="proj"><b>CivicBob</b>, prioritising civic complaints in Bengaluru, built with IBM Bob. <span class="links"><a class="ul" href="https://github.com/archithaa/CivicBob" target="_blank" rel="noopener">See the code</a><a class="ul" href="https://lnkd.in/p/gC8qcafx" target="_blank" rel="noopener">Watch the demo</a></span></p>
+        <ul class="tags"><li>India AI Watch: state-level AI tracker</li></ul></div>
+      <div class="col"><h3>Create</h3><p>Human faces, by hand.</p>
+        <ul class="tags"><li>Pencil</li><li>Ink</li><li>Paint</li><li>Coffee</li></ul>
+        <p class="proj"><a class="ul" href="#art">See the portraits</a></p></div>
+    </div>
+    <div class="hl"><h3>Highlights</h3><div class="creds">
+      <div><b>University Gold Medal</b><span>B.Sc. Data Science &amp; Analytics, Jain University</span><span>M.S. Data Science, CHRIST University</span></div>
+      <div><b>IIT Delhi</b><span>Data Researcher: climate and malaria study, presented at a CHRIST School of Law / Boston College symposium</span></div>
+      <div><b>Tech Diplomacy 2.0</b><span>Paper: "Ethical Challenges and Soft Power in Data Diplomacy", ICWA &amp; CHRIST</span></div>
+      <div><b>Affine</b><span>Gen AI R&amp;D, with prototypes that reached production</span></div></div></div>
+  </div>
+</section>
+
+<style>
+.biz .wrap{display:grid;gap:clamp(32px,5vw,64px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:900px){.biz .wrap{grid-template-columns:6fr 5fr}}
+.why{font:700 clamp(30px,3.8vw,46px)/1.2 "Dancing Script",cursive;margin:20px 0 0;max-width:22ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo div{border-radius:20px;padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.duo .real{background:var(--paper)}.duo .pub{background:var(--ink);color:#fff}
+.duo b{font-size:15px}.duo span{font-size:14px;opacity:.8}
+.now{grid-column:1/-1;background:var(--sun-l);border-radius:20px;padding:22px;font-weight:500}
+</style>
+<section class="biz" id="business" data-for="teach">
+  <div class="wrap">
+    <div>
+      <h2>Small businesses, big presence</h2>
+      <p class="why">Everybody deserves a digital presence.</p>
+      <p style="margin-top:20px">I help small businesses in Bangalore use AI. I think that's the future. We now live our lives in duality: the real life we have, and the one we curate for the public.</p>
+    </div>
+    <div class="duo" aria-label="The two lives a business has">
+      <div class="real"><b>The real one</b><span>The shop, the flowers, the coffee, the people who walk in.</span></div>
+      <div class="pub"><b>The public one</b><span>How the world finds you, sees you and talks to you online.</span></div>
+      <p class="now">Right now: a florist and a cafe in Bangalore. <a class="ul" href="#ask">Ask if AI can help yours</a></p>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
-<section id="work">
-  <div class="container">
-    <p class="eyebrow">Selected work</p>
-
-    <div class="work-item">
-      <div class="work-meta">
-        <span class="work-title">RFP Intelligence Platform</span>
-        <span class="work-label">2026</span>
-        <span class="confidential">Architecture only</span>
-      </div>
-      <p class="work-desc">End-to-end AI platform for a consulting team's proposal workflows. Multi-agent architecture automates requirement extraction, compliance scoring, and proposal support — reducing manual review effort and improving consistency across bids. Designed with human-in-the-loop checkpoints at every decision gate.</p>
-      <p class="work-stack">Claude Code · MCP integrations · Google Cloud · multi-agent LLM orchestration</p>
+<style>
+.ask{background:var(--ink);color:#fff}
+.ask .wrap{display:grid;gap:clamp(28px,5vw,64px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.ask .wrap{grid-template-columns:4fr 7fr}}
+.ask p.sub{color:#cfc9c0}
+.chat{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:14px}
+.log{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--sun-l);border-bottom-right-radius:6px}
+.msg.her{align-self:flex-start;background:var(--paper);border-bottom-left-radius:6px}
+.msg.her a{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:500 14px Montserrat,sans-serif;cursor:pointer;min-height:40px;color:var(--ink)}
+.chips button:hover{border-color:var(--sun);background:var(--sun-l)}
+.askform{display:flex;gap:8px}
+.askform input{flex:1;font:16px Montserrat,sans-serif;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;min-height:46px}
+.note{font-size:13px;color:var(--soft);margin:0}
+</style>
+<section class="ask" id="ask" data-for="teach">
+  <div class="wrap">
+    <div>
+      <h2>Ask Archie</h2>
+      <p class="sub" style="margin-top:16px">A small AI helper that answers questions about me and my work. It only knows what's on this page. For anything else, it'll point you to me.</p>
     </div>
-
-    <div class="work-item">
-      <div class="work-meta">
-        <span class="work-title">Outreach Intelligence Pipeline</span>
-        <span class="work-label">2026 · In testing</span>
-        <span class="confidential">Architecture only</span>
-      </div>
-      <p class="work-desc">Automated lead generation system that scrapes intent signals from web and social sources, scores them with an LLM, and surfaces a ranked list of high-quality prospects — all pending human approval before any message is sent. Runs as a cron job. Early hit-rate tracking ahead of traditional manual search.</p>
-      <p class="work-stack">Apify · Python · LLM scoring · human-in-the-loop approval · Google Cloud</p>
-    </div>
-
-    <div class="work-item">
-      <div class="work-meta">
-        <span class="work-title">AI Water Watch</span>
-        <span class="work-label">2025 · Prototype</span>
-      </div>
-      <p class="work-desc">Dashboard examining the relationship between data-centre expansion and regional water stress across five U.S. states. Supports natural-language queries and produces data visualisations or short policy summaries. Built to ask: what are local officials agreeing to when they approve new data-centre infrastructure?</p>
-      <p class="work-stack">Python · Gemini API · data visualisation · policy modeling</p>
-    </div>
-
-    <div class="work-item">
-      <div class="work-meta">
-        <span class="work-title">Groundwater Decision-Support System</span>
-        <span class="work-label">2024–25 · Biome Environmental Trust</span>
-      </div>
-      <p class="work-desc">Co-developed a system for groundwater management integrating unstructured data, predictive aquifer zone modeling, and a Streamlit interface. Capstone project under CRISP-DM methodology.</p>
-      <p class="work-stack">Python · QGIS · Streamlit · CRISP-DM · geospatial modeling</p>
-    </div>
-
-    <div class="work-item">
-      <div class="work-meta">
-        <span class="work-title">Climate-Disease Hotspot Modeling</span>
-        <span class="work-label">2025 · IIT Delhi</span>
-      </div>
-      <p class="work-desc">Disease hotspot detection models for climate-sensitive vectors. Pipeline redesign cut processing time by 20%. Findings presented at a global symposium and used to inform public health policy recommendations.</p>
-      <p class="work-stack">VECTRI · Python · QGIS · geospatial analysis</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- WRITING -->
-<section id="writing">
-  <div class="container">
-    <p class="eyebrow">Writing</p>
-    <div class="writing-grid">
-
-      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/techplomacy" target="_blank">
-        <p class="writing-date">Oct 2024</p>
-        <p class="writing-title">TechPlomacy 2.0 Summit</p>
-        <p class="writing-desc">Notes from a summit at the intersection of technology and international diplomacy.</p>
-      </a>
-
-      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study" target="_blank">
-        <p class="writing-date">Oct 2025</p>
-        <p class="writing-title">When Climate and Mosquitoes Adapt Faster than Policy</p>
-        <p class="writing-desc">On the gap between ecological reality and the pace of institutional response.</p>
-      </a>
-
-      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/beyond-the-space-race" target="_blank">
-        <p class="writing-date">Jan 2025</p>
-        <p class="writing-title">Beyond the Space Race</p>
-        <p class="writing-desc">What the new era of commercial space infrastructure means for sovereignty and governance.</p>
-      </a>
-
-      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/a-zero-backend-case-study" target="_blank">
-        <p class="writing-date">May 2025</p>
-        <p class="writing-title">A Zero-Backend Case Study</p>
-        <p class="writing-desc">Building production-grade tooling without traditional server infrastructure.</p>
-      </a>
-
-      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/regression-model-to-forecast-carbon-emissions-in-the-united-states-us-using-macroeconomic-indicato" target="_blank">
-        <p class="writing-date">Mar 2025</p>
-        <p class="writing-title">Forecasting Carbon Emissions from Macroeconomic Indicators</p>
-        <p class="writing-desc">Regression model examining the relationship between economic activity and US carbon output.</p>
-      </a>
-
-      <a class="writing-card" href="https://archithaaa.wixsite.com/likewater/post/the-architecture-of-choice" target="_blank">
-        <p class="writing-date">Nov 2025</p>
-        <p class="writing-title">The Architecture of Choice</p>
-        <p class="writing-desc">On how the systems we build quietly encode the decisions we don't want to make explicitly.</p>
-      </a>
-
+    <div class="chat">
+      <div class="log" id="log" aria-live="polite"><div class="msg her">Hi, I'm Archie. Ask me about Architha's work, research, art, or how AI could help your business.</div></div>
+      <div class="chips" id="chips"></div>
+      <form class="askform" id="askform"><label class="sr" for="q">Your question</label><input id="q" autocomplete="off" placeholder="Type a question"><button class="btn main" type="submit">Ask</button></form>
+      <p class="note">Demo version: matches your question to answers from my About page.</p>
     </div>
   </div>
 </section>
 
-<!-- COFFEE CHAT -->
-<section id="chat">
-  <div class="container">
-    <p class="eyebrow">Coffee chat</p>
-    <div class="chat-block">
-      <p class="chat-heading">I'm running a series of 20-minute conversations.</p>
-      <p class="chat-body">I'm talking to researchers, policymakers, city planners, and builders who work at the intersection of AI systems and real-world institutions. I ask five questions and write up a short summary (with your permission). If you're thinking about any of these, let's talk:</p>
-      <ul class="chat-topics">
-        <li>What AI infrastructure decisions are being made without enough technical literacy?</li>
-        <li>Where does data sovereignty actually break down in practice?</li>
-        <li>What does good human-in-the-loop design look like for high-stakes systems?</li>
-        <li>What would a "tech diplomat" actually do, and who trains them?</li>
-        <li>How do you write governance rules for technology that moves faster than legislation?</li>
+<style>
+.art-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(28px,4vw,48px) clamp(16px,4vw,40px) 16px;scroll-padding-inline:clamp(16px,4vw,40px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.gallery figure{flex:none;width:clamp(220px,26vw,300px);margin:0;scroll-snap-align:start}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--paper);transition:transform .3s}
+.art{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.art:hover img{transform:scale(1.03)}
+dialog.zoom img{aspect-ratio:auto;object-fit:contain;max-height:62vh;background:#fff}
+.gallery figcaption{font:700 22px/1.2 "Dancing Script",cursive;padding-top:8px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.arrows button:hover{background:var(--sun);border-color:var(--sun)}
+.sit{margin-top:clamp(24px,4vw,40px);display:grid;gap:clamp(20px,4vw,48px);grid-template-columns:minmax(0,1fr);border:1.5px solid var(--ink);border-radius:24px;padding:clamp(22px,4vw,40px)}
+@media(min-width:900px){.sit{grid-template-columns:5fr 6fr}}
+.sit .script{font-size:clamp(30px,3.4vw,40px);line-height:1.1;margin:0 0 10px}
+.sit form{display:grid;gap:14px}
+.sit label{font-weight:600;font-size:14px}
+.sit input{font:16px Montserrat,sans-serif;padding:10px 16px;border:1.5px solid var(--line);border-radius:14px;min-height:46px;width:100%}
+.topics{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.topics legend{font-weight:600;font-size:14px;margin-bottom:8px}
+.topics label{font-weight:500;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.topics input{position:absolute;opacity:0;width:1px;height:1px}
+.topics label:has(input:checked){background:var(--sun);border-color:var(--sun)}
+.topics label:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.out{display:none;background:var(--sun-l);border-radius:16px;padding:16px}
+.out.on{display:block}
+.out p{font-size:15px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section id="art" data-for="teach">
+  <div class="wrap art-head">
+    <div><h2>Faces, by hand</h2><p style="margin-top:16px">Tap a portrait to see it up close.</p></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous portrait">&#8592;</button><button type="button" id="nextBtn" aria-label="Next portrait">&#8594;</button></div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Portraits I've painted and sketched">
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-self-portrait.webp" width="560" height="743" loading="lazy" alt="Pencil self-portrait of Architha with her hair in a bun, smiling and making a peace sign, signed Archie, 20 May 2023"></button><figcaption>Meeting myself again</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-flower-crown.webp" width="560" height="747" loading="lazy" alt="Acrylic portrait of a woman with closed eyes wearing a crown of pink and white flowers"></button><figcaption>From memory</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-guitar.webp" width="560" height="700" loading="lazy" alt="Acrylic painting of a woman in a white blouse and red skirt playing an acoustic guitar"></button><figcaption>A gift to myself</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-monochrome.webp" width="560" height="560" loading="lazy" alt="Black and white acrylic close-up portrait of a man's face"></button><figcaption>Intentional</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-blue.webp" width="560" height="747" loading="lazy" alt="Acrylic portrait of a woman with long brown hair looking over her shoulder against a deep blue background"></button><figcaption>Perspectives</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-egyptian.webp" width="560" height="700" loading="lazy" alt="Gold and black painting of an Egyptian queen in profile with a patterned collar"></button><figcaption>First sold overseas</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-hoodie.webp" width="560" height="746" loading="lazy" alt="Acrylic portrait of a young man in a pink hoodie and orange jacket"></button><figcaption>The young founder</figcaption></figure>
+    <figure><button type="button" class="art" aria-label="See this portrait up close"><img src="img/art-violet.webp" width="560" height="700" loading="lazy" alt="Colourful acrylic portrait of a woman with short brown hair against a violet background"></button><figcaption>So me</figcaption></figure>
+  </div>
+  <div class="wrap">
+    <div class="sit">
+      <div>
+        <p class="script">Sit for a sketch</p>
+        <p>Something I'm thinking about: sketching people live. We sit, have a chat, and I draw you in the meantime.</p>
+        <a class="ul" href="https://www.instagram.com/archeetha.studio/" target="_blank" rel="noopener">See my sketches on Instagram</a>
+      </div>
+      <form id="sitform">
+        <div><label for="sn">Your name</label><input id="sn" required autocomplete="name"></div>
+        <fieldset class="topics"><legend>What should we talk about?</legend>
+          <label><input type="checkbox" value="AI">AI</label><label><input type="checkbox" value="art">Art</label><label><input type="checkbox" value="ideas">Ideas</label><label><input type="checkbox" value="travel">Travel</label><label><input type="checkbox" value="what this moment means for the world">This moment in the world</label>
+        </fieldset>
+        <button class="btn main" type="submit" style="justify-self:start">Write my note</button>
+        <div class="out" id="out" aria-live="polite"><p id="outText"></p><div class="row"><button class="btn" type="button" id="copy">Copy note</button><a class="btn main" href="https://www.linkedin.com/in/architha-a-murthy/" target="_blank" rel="noopener">Send it on LinkedIn</a></div></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<style>
+.tl{margin-top:clamp(32px,5vw,56px);display:grid;gap:clamp(48px,7vw,88px)}
+.yr{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.yr{grid-template-columns:200px minmax(0,1fr)}}
+.yr>.script{font-size:clamp(48px,6vw,72px);line-height:1;color:var(--sage-d)}
+.items{display:grid;gap:clamp(20px,3vw,32px);grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.item figure{margin:0 0 14px;background:var(--paper);border-radius:18px;overflow:hidden}
+.item img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.item p{font-size:15px;color:var(--soft);margin:6px 0 0}
+</style>
+<section id="learnings" data-for="learn">
+  <div class="wrap">
+    <h2>What I learned</h2>
+    <p style="margin-top:16px;color:var(--soft)">Until the next opportunity comes, I wish to learn.</p>
+    <div class="tl">
+      <div class="yr"><div class="script">2026</div><div class="items">
+        <div class="item"><button type="button" class="open-diary" data-e="run-10k" aria-label="Open my diary: My first 10K"><figure><img src="img/run-10k.webp" width="720" height="1080" loading="lazy" alt="Watercolour of Architha looking down at her finisher's medal after the Selhon Marathon at AFS Yelahanka, wearing race bib 1642"></figure><h3>My first 10K</h3><span class="read">Read the diary entry</span></button><p>Selhon Marathon at AFS Yelahanka, 4 October. Around 1 hr 7 min.</p></div>
+        <div class="item"><button type="button" class="open-diary" data-e="surf-uluwatu" aria-label="Open my diary: Learnt to surf in Bali"><figure><img src="img/surf-uluwatu.webp" width="720" height="788" loading="lazy" alt="Watercolour of Architha standing on a surfboard on the sand in Bali while an instructor shows her the stance"></figure><h3>Learnt to surf in Bali</h3><span class="read">Read the diary entry</span></button><p>At <a class="ul" href="https://carisurf.com/" target="_blank" rel="noopener">Cari Surf Camp</a>. Met so many cool people.</p></div>
+        <div class="item"><button type="button" class="open-diary" data-e="batik-ubud" aria-label="Open my diary: Painted Javanese batik in Ubud"><figure><img src="img/batik-ubud.webp" width="720" height="1080" loading="lazy" alt="Watercolour of Architha painting a bright orange tiger onto fabric at a batik art studio in Ubud"></figure><h3>Painted Javanese batik in Ubud</h3><span class="read">Read the diary entry</span></button><p>Then I came home and started the gym.</p></div>
+      </div></div>
+      <div class="yr"><div class="script">2025</div><div class="items">
+        <div class="item"><button type="button" class="open-diary" data-e="research-iit" aria-label="Open my diary: Learnt how to do research"><figure><img src="img/research-iit.webp" width="720" height="969" loading="lazy" alt="Watercolour of Architha in a dark suit with a conference lanyard, standing in front of three Indian flags"></figure><h3>Learnt how to do research</h3><span class="read">Read the diary entry</span></button><p>Research intern at IIT Delhi. Presented my findings at a symposium. <a class="ul" href="https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study" target="_blank" rel="noopener">Read the study</a></p></div>
+      </div></div>
+      <div class="yr"><div class="script">2023</div><div class="items">
+        <div class="item"><button type="button" class="open-diary" data-e="swim-2023" aria-label="Open my diary: Learnt to swim"><figure><img src="img/swim-2023.webp" width="720" height="720" loading="lazy" alt="Watercolour of Architha in a swim cap after a swim, pointing at a friend whose face is covered by a cartoon panda"></figure><h3>Learnt to swim</h3><span class="read">Read the diary entry</span></button><p>So that I could learn to surf. <a class="ul" href="https://archithaaa.wixsite.com/likewater/post/coloring-outside-the-lines" target="_blank" rel="noopener">Read "Coloring outside the lines"</a></p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pass{background:var(--sage-l)}
+.pass .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.pass .script.big2{font-size:clamp(26px,3vw,34px);color:var(--sage-d);margin:12px 0 0}
+.book{margin-top:clamp(28px,4vw,48px);background:var(--paper);border-radius:22px;padding:clamp(18px,4vw,40px);box-shadow:inset 0 0 0 1px #e6dccb;background-image:repeating-linear-gradient(0deg,transparent 0 31px,#efe6d6 31px 32px)}
+.stamps{display:grid;gap:clamp(14px,2.5vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
+@media(max-width:600px){.stamp .what{font-size:18px}.stamp b{font-size:13px}.stamp small{font-size:11px}.stamp .ring{padding:10px}}
+.stamp{position:relative;border:0;background:none;padding:0;cursor:pointer;text-align:center;color:var(--ink);font:inherit;aspect-ratio:1;transition:transform .2s}
+.stamp:nth-child(odd){transform:rotate(-4deg)}.stamp:nth-child(even){transform:rotate(3deg)}
+.stamp:hover{transform:rotate(0) scale(1.04)}
+.stamp .ring{position:absolute;inset:6%;border:3px solid currentColor;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px}
+.stamp .ring::after{content:"";position:absolute;inset:6px;border:1.5px dashed currentColor;border-radius:50%}
+.stamp b{font-weight:900;font-size:clamp(15px,1.6vw,18px);line-height:1.1}
+.stamp .what{font-family:"Dancing Script",cursive;font-weight:700;font-size:22px;line-height:1.1}
+.stamp small{font-size:12px;font-weight:600}
+.stamp.done{color:var(--sage-d)}
+.stamp.done .ring{background:rgba(157,176,148,.12)}
+.stamp.todo{color:#a99c86}
+.stamp.todo .ring{border-style:dashed}
+.stamp.todo .ring::after{display:none}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.legend .a::before{background:var(--sage-d)}.legend .b::before{border:2px dashed #a99c86}
+</style>
+<section class="pass" id="passport" data-for="learn">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Next stamps</h2><p class="script big2">A new skill in a new country every year</p></div>
+      <p style="margin:0;color:var(--soft)">2027. Tap one to see the plan.</p>
+    </div>
+    <div class="book"><div class="stamps" id="stamps"></div></div>
+    
+  </div>
+</section>
+
+<style>
+.posts{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
+.posts a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600;min-height:44px}
+.posts a:hover{color:var(--sage-d)}
+.posts time{flex:none;font-weight:400;color:var(--soft);font-size:14px}
+</style>
+<section id="writing" data-for="learn">
+  <div class="wrap">
+    <h2>Writing</h2>
+    <p style="margin-top:16px">A trail along the journey of my twenties, on <a class="ul" href="https://archithaaa.wixsite.com/likewater" target="_blank" rel="noopener">Like Water</a>.</p>
+    <ul class="posts">
+      <li><a href="https://archithaaa.wixsite.com/likewater/post/the-architecture-of-choice" target="_blank" rel="noopener">The Architecture of Choice <time datetime="2025-11-10">2025</time></a></li>
+      <li><a href="https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study" target="_blank" rel="noopener">When Climate and Mosquitoes Adapt Faster than Policy <time datetime="2025-10-30">2025</time></a></li>
+      <li><a href="https://archithaaa.wixsite.com/likewater/post/techplomacy" target="_blank" rel="noopener">TechPlomacy 2.0 Summit <time datetime="2024-10-06">2024</time></a></li>
+      <li><a href="https://archithaaa.wixsite.com/likewater/post/destiny-of-a-nation-is-shaped-in-its-classrooms" target="_blank" rel="noopener">Destiny of a nation is shaped in its classrooms <time datetime="2024-06-25">2024</time></a></li>
+      <li><a href="https://archithaaa.wixsite.com/likewater/post/coloring-outside-the-lines" target="_blank" rel="noopener">Coloring outside the lines <time datetime="2023-04-19">2023</time></a></li>
+      <li><a href="https://archithaaa.wixsite.com/likewater/post/ar-cheetah" target="_blank" rel="noopener">Ar-cheetah?! <time datetime="2021-06-21">2021</time></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.host .wrap{display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.host .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.host blockquote{margin:24px 0 0;padding:0 0 0 20px;border-left:1px solid var(--gold);font-size:clamp(18px,1.9vw,21px);line-height:1.6;max-width:56ch}
+.host blockquote p{margin:0 0 .8em}
+.host cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:4px}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.facts li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.facts b{font-weight:500;color:var(--soft)}
+.hform{display:grid;gap:16px;align-content:start;border:1px solid var(--line);padding:clamp(20px,3vw,32px)}
+.hform h3{font-size:22px;font-weight:500;margin:0}
+.hform label,.hform legend{font-weight:500;font-size:14px}
+.hform input[type=text],.hform textarea{font:16px var(--sans);padding:12px 14px;border:1px solid var(--line);width:100%;border-radius:2px;background:var(--bg);color:var(--ink)}
+.hform textarea{min-height:88px;resize:vertical}
+.hform fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hform legend{margin-bottom:8px}
+.hform fieldset label{display:inline-flex;align-items:center;border:1px solid var(--line);padding:8px 14px;cursor:pointer;min-height:40px;font-weight:400;border-radius:2px}
+.hform fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+.hform fieldset label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hform fieldset label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.hform .out{display:none;background:var(--paper);padding:16px}
+.hform .out.on{display:block}
+.hform .out p{margin:0 0 12px;font-size:15px}
+</style>
+<section class="host" id="host">
+  <div class="wrap">
+    <div>
+      <h2>A table in RR Nagar</h2>
+      <blockquote>
+        <p>"Bangalore is India's startup hub, but if you live in RR Nagar, meaningful networking means a trip to Koramangala or Indiranagar. Every neighbourhood can be its own startup zone. I want to start one here, and learn to host along the way.</p>
+        <p>Bringing people together is the most valuable skill in the world, and that's what I want to work on."</p>
+        <cite>Architha</cite>
+      </blockquote>
+      <ul class="facts">
+        <li><b>Who</b><span>Women founders first, plus young professionals, small business owners and anyone curious about AI</span></li>
+        <li><b>How</b><span>A table of 5 to 6. Bring a real problem, we work out a solution together, and I help you build it</span></li>
+        <li><b>Where</b><span>RR Nagar, for people who live in RR Nagar</span></li>
       </ul>
-      <a href="mailto:am.archithaa@gmail.com?subject=Coffee chat" class="btn">Request a conversation →</a>
+    </div>
+    <form class="hform" id="hostform">
+      <h3>I'd come to a table</h3>
+      <div><label for="hn">Your name</label><input type="text" id="hn" required autocomplete="name"></div>
+      <fieldset><legend>What interests you?</legend>
+        <label><input type="checkbox" name="ht" value="AI for my business">AI for my business</label><label><input type="checkbox" name="ht" value="building a product">Building a product</label><label><input type="checkbox" name="ht" value="meeting founders nearby">Meeting founders nearby</label><label><input type="checkbox" name="ht" value="ideas and the AI era">Ideas and the AI era</label>
+      </fieldset>
+      <fieldset><legend>Best time for you</legend>
+        <label><input type="checkbox" name="hd" value="Saturday morning">Saturday morning</label><label><input type="checkbox" name="hd" value="Saturday evening">Saturday evening</label><label><input type="checkbox" name="hd" value="Sunday morning">Sunday morning</label>
+      </fieldset>
+      <div><label for="hp">A problem you'd bring (optional)</label><textarea id="hp"></textarea></div>
+      <button class="btn main" type="submit" style="justify-self:start">Write my note</button>
+      <div class="out" id="hout" aria-live="polite"><p id="htext"></p><div class="row"><button class="btn" type="button" id="hcopy">Copy note</button><a class="btn main" href="https://www.linkedin.com/in/architha-a-murthy/" target="_blank" rel="noopener">Send it on LinkedIn</a></div></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.flip{background:var(--acc-l);padding:clamp(40px,6vw,64px) 0;transition:background .3s}
+.flip .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.flip p{margin:0;font-size:clamp(18px,2vw,22px);font-weight:600}
+</style>
+<section class="flip" aria-label="Switch view">
+  <div class="wrap">
+    <p data-for="teach">That's what I can give. Want to see what I'm learning?</p>
+    <p data-for="learn">That's what I'm learning. Want to see what I can give?</p>
+    <button class="btn main" type="button" id="flipBtn"></button>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;gap:clamp(28px,5vw,56px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:760px){.contact .wrap{grid-template-columns:auto 1fr}}
+.contact img{width:clamp(140px,18vw,200px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.contact h2{font-size:clamp(44px,8vw,88px)}
+.contact .ctas{justify-content:flex-start;margin-top:24px}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <img src="img/architha.webp" width="480" height="480" loading="lazy" alt="Photo of Architha smiling on a staircase, in a white collared shirt and cream jacket">
+    <div>
+      <h2>Let's talk</h2>
+      <p style="margin-top:16px;font-size:18px">I'm always up for a conversation about AI, art, ideas, or what this moment means for the world.</p>
+      <div class="ctas">
+        <a class="btn main" href="https://www.linkedin.com/in/architha-a-murthy/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn" href="https://www.instagram.com/archeetha.studio/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://archithaaa.wixsite.com/likewater" target="_blank" rel="noopener">Blog</a>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <p class="eyebrow">Contact</p>
-    <p class="contact-line">Email: <a href="mailto:am.archithaa@gmail.com">am.archithaa@gmail.com</a></p>
-    <p class="contact-line">GitHub: <a href="https://github.com/archithaa" target="_blank">github.com/archithaa</a></p>
-    <p class="contact-line">LinkedIn: <a href="#" target="_blank">https://www.linkedin.com/in/architha-a-murthy/</a></p>
-    <p class="contact-line">Based in Bangalore, India · Available for fellowships, research collaborations, and conversations.</p>
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+dialog{border:0;border-radius:24px;padding:0;width:min(440px,92vw);max-height:90vh;overflow:auto;color:var(--ink);box-shadow:0 30px 80px rgba(42,40,38,.25)}
+dialog::backdrop{background:rgba(255,255,255,.7);backdrop-filter:blur(4px)}
+dialog img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 15%;background:var(--paper)}
+.dbody{padding:20px 24px 24px}
+.dbody .script{font-size:32px;color:var(--acc);line-height:1}
+[data-mode=learn] .dbody .script{color:var(--sage-d)}
+.dbody h3{font-size:22px;margin:6px 0 8px}
+.dbody p{color:var(--soft);font-size:15px}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:1}
+</style>
+<footer><div class="wrap"><span>Architha A Murthy, Bangalore</span><a href="#top">Back to top</a></div></footer>
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" type="button" id="dClose" aria-label="Close">&times;</button>
+  <img id="dImg" alt="">
+  <div class="dbody"><div class="script" id="dYear"></div><h3 id="dTitle"></h3><p id="dText"></p><a class="btn" id="dLink" href="#"></a></div>
+</dialog>
+
+<style id="diary-css">
+.open-diary{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.open-diary .read{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.open-diary:hover figure img{transform:scale(1.03)}
+.open-diary figure img{transition:transform .4s}
+/* the diary */
+#diary{border:0;padding:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;background:rgba(28,27,26,.82);color:var(--ink)}
+#diary::backdrop{background:transparent}
+#diary[open]{display:grid;place-items:center}
+.d-shell{display:grid;gap:14px;justify-items:center;width:100%}
+.d-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(1100px,94vw)}
+.d-tabs button{border:0;background:rgba(250,246,238,.12);color:#f3eee5;font:500 13px var(--sans);padding:8px 12px;min-height:36px;cursor:pointer;border-radius:2px}
+.d-tabs button[aria-current=true]{background:var(--gold);color:#fff}
+.dbook{position:relative;width:min(1100px,94vw);height:min(700px,74dvh);display:grid;grid-template-columns:1fr 1fr;perspective:2400px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+.pg{position:relative;overflow:hidden;background:#faf6ee;padding:44px 44px 48px 56px;
+ background-image:linear-gradient(90deg,transparent 40px,rgba(196,120,110,.35) 40px 41px,transparent 41px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(120,140,170,.22) 31px 32px);background-position:0 0,0 16px}
+.pg.l{border-radius:4px 0 0 4px;box-shadow:inset -28px 0 30px -22px rgba(0,0,0,.28)}
+.pg.r{border-radius:0 4px 4px 0;box-shadow:inset 28px 0 30px -22px rgba(0,0,0,.28)}
+.pg .in{height:100%;overflow:hidden;font:400 23px/32px Caveat,cursive;color:#2b2a33}
+.pg .in p{margin:0 0 32px;max-width:none}
+.pg .in h4{font:600 25px/32px Caveat,cursive;margin:0;color:#3a3550}
+.pg .date{font:600 20px/32px Caveat,cursive;color:var(--gold);margin:0}
+.pg .ttl{font:600 34px/64px Caveat,cursive;margin:0;color:#1e1d27}
+.pg .soon{color:#9a948a}
+.pg .soon a{color:#3a3550}
+.pg .num{position:absolute;bottom:14px;font:400 16px Caveat,cursive;color:#9a948a}
+.pg.l .num{left:24px}.pg.r .num{right:24px}
+.photo{height:100%;display:grid;place-items:center;align-content:center;gap:18px}
+.photo .snap{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.18);transform:rotate(-2.5deg);max-width:86%}
+.photo .snap img{max-height:min(440px,48dvh);width:auto;max-width:100%;object-fit:cover}
+.photo .snap::before,.photo .snap::after{content:"";position:absolute;width:90px;height:26px;background:rgba(232,220,190,.75);top:-12px}
+.photo .snap::before{left:-14px;transform:rotate(-28deg)}.photo .snap::after{right:-14px;transform:rotate(24deg)}
+.photo .cap{font:600 24px Caveat,cursive;color:#3a3550;text-align:center}
+.blank{height:100%}
+.leaf2{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;z-index:5;pointer-events:none}
+.leaf2 .face{position:absolute;inset:0;backface-visibility:hidden}
+.leaf2 .back{transform:rotateY(180deg)}
+.leaf2.fwd{left:50%;transform-origin:left center;animation:turnF .7s cubic-bezier(.45,.05,.3,1) forwards}
+.leaf2.bwd{left:0;transform-origin:right center;animation:turnB .7s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes turnF{to{transform:rotateY(-180deg)}}
+@keyframes turnB{to{transform:rotateY(180deg)}}
+.d-bar{display:flex;align-items:center;gap:16px;color:#f3eee5;font-size:14px}
+.d-bar button,.d-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,238,229,.5);background:transparent;color:#f3eee5;font-size:20px;cursor:pointer}
+.d-bar button:disabled{opacity:.3;cursor:default}
+.d-close{position:fixed;top:14px;right:14px;z-index:6}
+@media(max-width:899px){
+ .dbook{grid-template-columns:1fr;width:min(520px,92vw);height:min(720px,72dvh)}
+ .pg{padding:36px 22px 44px 46px;background-image:linear-gradient(90deg,transparent 32px,rgba(196,120,110,.35) 32px 33px,transparent 33px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(120,140,170,.22) 31px 32px)}
+ .pg.l,.pg.r{border-radius:4px;box-shadow:inset 18px 0 22px -18px rgba(0,0,0,.25)}
+ .pg .in{font-size:21px}
+ .leaf2{width:100%}.leaf2.fwd{left:0;animation-name:turnM}.leaf2.bwd{left:0;transform-origin:left center;animation-name:turnM2}
+ @keyframes turnM{to{transform:rotateY(-100deg);opacity:0}}
+ @keyframes turnM2{from{transform:rotateY(-100deg);opacity:0}to{transform:none;opacity:1}}
+ .d-tabs button{font-size:12px;padding:6px 10px}
+ .d-tabs{padding:0 56px}
+ .d-shell{display:flex;flex-direction:column;align-items:center;height:100dvh;padding:68px 0 calc(12px + env(safe-area-inset-bottom));gap:10px}
+ .d-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;width:100%;padding:0 12px;scrollbar-width:none;flex:none}
+ .d-tabs::-webkit-scrollbar{display:none}.d-tabs button{flex:none}
+ .dbook{height:auto!important;flex:1 1 auto;min-height:0}
+ .d-bar{flex:none}
+ .pg .ttl{font-size:30px;line-height:32px;margin:0 0 32px}
+}
+@media (prefers-reduced-motion:reduce){.leaf2{display:none}}
+</style>
+<dialog id="diary" aria-label="My learning diary">
+  <button class="d-close" type="button" id="dClose2" aria-label="Close the diary">&times;</button>
+  <div class="d-shell">
+    <div class="d-tabs" id="dTabs" role="group" aria-label="Diary entries"></div>
+    <div class="dbook" id="book"></div>
+    <div class="d-bar"><button type="button" id="dPrev" aria-label="Previous page">&#8592;</button><span id="dPos" aria-live="polite"></span><button type="button" id="dNext" aria-label="Next page">&#8594;</button></div>
   </div>
-</section>
+</dialog>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LI="https://www.linkedin.com/in/architha-a-murthy/";
 
-<footer>
-  © 2026 Architha A. Murthy
-</footer>
+/* ---------- dialog ---------- */
+const dlg=$('#dlg');
+function open(d){const im=$('#dImg');if(d.i){im.src=d.i;im.alt=d.a||'';im.style.display=''}else{im.removeAttribute('src');im.alt='';im.style.display='none'}
+  $('#dYear').textContent=d.y;$('#dTitle').textContent=d.t;$('#dText').textContent=d.x;
+  const l=$('#dLink');l.textContent=d.lt;l.href=d.h;l.target=d.h.startsWith('http')?'_blank':'';dlg.showModal()}
+$('#dClose').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#dLink').addEventListener('click',()=>dlg.close());
 
+/* ---------- content ---------- */
+const LEAVES={
+ learn:[
+  {e:"run-10k",y:"2026",t:"My first 10K",x:"Selhon Marathon at AFS Yelahanka, 4 October. Around 1 hr 7 min.",i:"img/run-10k.webp",a:"Watercolour of Architha holding her 10K finisher's medal",h:"#learnings",lt:"See all learnings"},
+  {e:"surf-uluwatu",y:"2026",t:"Learnt to surf in Bali",x:"At Cari Surf Camp. Met so many cool people.",i:"img/surf-uluwatu.webp",a:"Watercolour of Architha learning to stand on a surfboard",h:"#learnings",lt:"See all learnings"},
+  {e:"batik-ubud",y:"2026",t:"Started the gym",x:"After Bali, I started the gym.",h:"#learnings",lt:"See all learnings"},
+  {e:"research-iit",y:"2025",t:"Learnt how to do research",x:"Research intern at IIT Delhi. Presented my findings at a symposium.",i:"img/research-iit.webp",a:"Watercolour of Architha in a suit in front of Indian flags",h:"#learnings",lt:"See all learnings"},
+  {e:"swim-2023",y:"2023",t:"Learnt to swim",x:"So that I could learn to surf.",i:"img/swim-2023.webp",a:"Watercolour of Architha in a swim cap after a swim",h:"#learnings",lt:"See all learnings"}],
+ teach:[
+  {y:"I can help with",t:"AI for small businesses",x:"Everybody deserves a digital presence. I help small businesses in Bangalore use AI.",h:"#business",lt:"How I help"},
+  {y:"I can help with",t:"AI tools that work",x:"I turn messy business problems into working AI tools quickly.",h:"#work",lt:"What I build"},
+  {y:"I can help with",t:"AI policy research",x:"I study the gap between what governments promise on AI and what they deliver.",h:"#work",lt:"My research"},
+  {y:"I can help with",t:"Portraits by hand",x:"I draw human faces by hand. Thinking about sketching people live while we chat.",i:"img/art-self-portrait.webp",a:"Pencil self-portrait of Architha",h:"#art",lt:"See the portraits"},
+  {y:"Next, in 2027",t:"Teaching English in Nepal",x:"I want to volunteer at a monastery in Nepal and teach the kids there English.",h:"#contact",lt:"Talk to me"}]
+};
+const STAMPS_DONE=[
+ {b:"India",w:"Swimming",s:"2023",done:1,i:"img/swim-2023.webp",a:"Watercolour of Architha after a swim",x:"Learnt to swim, so that I could learn to surf.",h:"https://archithaaa.wixsite.com/likewater/post/coloring-outside-the-lines",lt:"Read the story"},
+ {b:"India",w:"Research",s:"IIT Delhi, 2025",done:1,i:"img/research-iit.webp",a:"Watercolour of Architha in a suit in front of Indian flags",x:"Learnt how to do research, and presented my findings at a symposium.",h:"https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study",lt:"Read the study"},
+ {b:"India",w:"10K run",s:"AFS Yelahanka, 2026",done:1,i:"img/run-10k.webp",a:"Watercolour of Architha with her finisher's medal",x:"My first 10K at the Selhon Marathon, 4 October. Around 1 hr 7 min.",h:"#learnings",lt:"See all learnings"},
+ {b:"Indonesia",w:"Surfing",s:"Bali, 2026",done:1,i:"img/surf-uluwatu.webp",a:"Watercolour of Architha learning to surf",x:"Learnt to surf at Cari Surf Camp. Met so many cool people.",h:"https://carisurf.com/",lt:"Cari Surf Camp"},
+ {b:"Indonesia",w:"Batik",s:"Ubud, 2026",done:1,i:"img/batik-ubud.webp",a:"Watercolour of Architha painting batik",x:"Painted Javanese batik in Ubud.",h:"#learnings",lt:"See all learnings"},
+];
+const STAMPS=[
+ {b:"Nepal",w:"Teaching",s:"2027",x:"Volunteer at a monastery and teach the kids there English.",h:"#contact",lt:"Talk to me"},
+ {b:"Italy",w:"Italian",s:"Siena, 2027",x:"Learn Italian at Learning Italy, a school in Siena.",h:"https://www.learning-italy.it/",lt:"Learning Italy"},
+ {b:"Bhutan",w:"Monastery stay",s:"2027",x:"Stay at a monastery in Bhutan, and trek.",h:"#contact",lt:"Talk to me"},
+ {b:"Somewhere snowy",w:"Snowskating",s:"2027",x:"Learn to snowskate.",h:"#contact",lt:"Talk to me"},
+ {b:"Language",w:"German",s:"2027",x:"Improve my German.",h:"#contact",lt:"Talk to me"}
+];
+$('#stamps').innerHTML=STAMPS.map((s,k)=>`<button type="button" class="stamp ${s.done?'done':'todo'}" data-k="${k}" aria-label="${s.w}, ${s.b}, ${s.s}${s.done?'':', planned'}"><span class="ring"><b>${s.b}</b><span class="what">${s.w}</span><small>${s.s}</small></span></button>`).join('');
+$$('.stamp').forEach(b=>b.onclick=()=>{const s=STAMPS[b.dataset.k];open({y:s.s,t:`${s.w}, ${s.b}`,x:s.x,i:s.i,a:s.a,h:s.h,lt:s.lt})});
+
+/* ---------- leaves ---------- */
+const box=$('#leaves'),hero=box.parentElement;
+let W=0,H=0;const stageEl=$('.stage');const size=()=>{W=hero.clientWidth;H=matchMedia('(max-width:899px)').matches?Math.max(200,stageEl.getBoundingClientRect().bottom-hero.getBoundingClientRect().top-20):hero.clientHeight};size();
+const heroRO=new ResizeObserver(size);heroRO.observe(hero);
+const COLS={learn:["#9db094","#7f9a73","#b5c4aa","#8ea882","#a7b99c"],teach:["#e2ae2f","#c9a15a","#d4b06a","#b8925a","#e8c26a"]};
+const leafSvg=c=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32C6 16 18 6 34 6c0 16-10 28-28 26z" fill="${c}" opacity=".92"/><path d="M8 30C16 22 24 15 32 8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/></svg>`;
+let leaves=[];
+function buildLeaves(mode){box.innerHTML='';leaves=LEAVES[mode].map((d,k)=>{const b=document.createElement('button');b.type='button';b.className='leaf';
+  b.setAttribute('aria-label',`${d.y}: ${d.t}`);b.innerHTML=leafSvg(COLS[mode][k])+`<span class="tip"></span>`;b.querySelector('.tip').textContent=d.t;
+  b.onclick=()=>d.e&&window.openDiary?window.openDiary(d.e):open(d);box.appendChild(b);
+  const s={el:b,x:(0.1+0.2*k)*W,y:(0.12+((k*37)%60)/100)*H,vy:10+k*2.5,ph:k*1.7,rot:k*40,px:0,py:0};place(s);return s});
+  $('#hint').textContent=mode==='learn'?'Tap a leaf to see what I learned':'Tap a leaf to see what I can help with'}
+let mx=-999,my=-999;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+hero.addEventListener('pointerleave',()=>{mx=my=-999});
+function place(s){s.el.style.transform=`translate(${s.x+s.px-22}px,${s.y+s.py-22}px) rotate(${s.rot}deg)`}
+if(!reduce){let last=performance.now(),run=true;
+ const heroIO=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run){last=performance.now();requestAnimationFrame(tick)}});heroIO.observe(hero);
+ function tick(t){if(!run)return;const dt=Math.min((t-last)/1000,.05);last=t;
+  for(const s of leaves){if(s.el.matches(':hover,:focus-visible'))continue;
+   s.y+=s.vy*dt;s.ph+=dt*.8;s.x+=Math.sin(s.ph)*14*dt;s.rot+=Math.cos(s.ph)*18*dt;
+   const dx=s.x-mx,dy=s.y-my,dd=Math.hypot(dx,dy)||1;
+   if(dd<120){const f=(120-dd)/120;s.px+=dx/dd*f*90*dt;s.py+=dy/dd*f*90*dt}
+   s.px*=.985;s.py*=.985;
+   if(s.y>H+30){s.y=-30;s.x=Math.random()*W*.9+W*.05}
+   s.x=Math.max(10,Math.min(W-10,s.x));place(s)}
+  requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)}
+
+/* ---------- name blows into leaves ---------- */
+{const wrap=$('#letters'),stage=$('.stage');
+ wrap.innerHTML=[...wrap.textContent].map(c=>`<span class="ch">${c}</span>`).join('');
+ const chs=[...wrap.children];chs.forEach((c,i)=>c.style.setProperty('--i',i));let gone=0,timer;
+ const grow=()=>{};
+ function restore(){wrap.classList.remove('blown');gone=0;grow()}
+ function blow(){if(gone)return;gone=1;wrap.classList.add('blown');grow();chs.forEach((sp,i)=>setTimeout(()=>burst(sp),i*45));clearTimeout(timer);timer=setTimeout(restore,3000)}
+ function burst(sp){
+    const r=sp.getBoundingClientRect(),h=hero.getBoundingClientRect();
+  const cols=COLS[document.documentElement.dataset.mode]||COLS.teach;
+  for(let i=0;i<7;i++){const d=document.createElement('span');d.className='bit';d.innerHTML=leafSvg(cols[i%cols.length]);
+   const s=12+Math.random()*14;d.style.width=d.style.height=s+'px';
+   d.style.left=(r.left-h.left+Math.random()*r.width-s/2)+'px';d.style.top=(r.top-h.top+r.height*(.15+Math.random()*.7)-s/2)+'px';
+   box.append(d);const a=Math.random()*Math.PI*2,dist=60+Math.random()*130;
+   d.animate([{transform:'rotate(0deg) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist*.6+90}px) rotate(${(Math.random()-.5)*540}deg) scale(1)`,opacity:0}],{duration:1200+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove()}}
+ if(!reduce)wrap.addEventListener('pointerenter',blow);}
+
+/* ---------- teach / learn ---------- */
+function setMode(m,scroll){document.documentElement.dataset.mode=m;
+  $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===m));
+  $('#flipBtn').textContent=m==='teach'?'Switch to Learn':'Switch to Teach';
+  buildLeaves(m);try{localStorage.setItem('mode',m)}catch(e){}
+  if(scroll)$('#about').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+$$('[data-set]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.set)));
+$('#flipBtn').onclick=()=>setMode(document.documentElement.dataset.mode==='teach'?'learn':'teach',true);
+let saved='teach';try{saved=localStorage.getItem('mode')||'teach'}catch(e){}
+setMode(saved==='learn'?'learn':'teach');
+
+/* ---------- Ask Archie (demo: answers from the About page only) ---------- */
+const QA=[
+ {q:"What do you do?",k:["what do you do","your work","job","role","permevo","analyst","day job"],a:"I'm an AI Solution Analyst at Permevo, a US consulting firm. I take ideas to working prototypes for clients in health, life sciences, and business."},
+ {q:"Can AI help my shop?",k:["shop","business","store","cafe","florist","small business","website","presence","my brand"],a:"I help small businesses in Bangalore use AI. Everybody deserves a digital presence: the real life of your business, and the one the public sees. Right now I'm working with a florist and a cafe.",l:["Message me on LinkedIn",LI]},
+ {q:"What do you build?",k:["build","tool","tools","pipeline","rfp","automation","demo","prototype"],a:"I turn messy business problems into working AI tools quickly: lead-intelligence pipelines, bid and RFP analysis, meeting-to-progress automation, and live client demos."},
+ {q:"What do you research?",k:["research","policy","governance","civicbob","civiclens","government","iit","civic"],a:"I study the gap between what governments promise on AI and what they deliver. I built CivicBob, a prototype that prioritises civic complaints in Bengaluru, with IBM Bob.",l:["See CivicBob on GitHub","https://github.com/archithaa/CivicBob"]},
+ {q:"Do you draw portraits?",k:["draw","portrait","art","sketch","commission","paint"],a:"Yes, I draw human faces by hand. I post my sketches on Instagram.",l:["See my Instagram","https://www.instagram.com/archeetha.studio/"]},
+ {q:"Where are you based?",k:["where","based","city","bangalore","bengaluru","location"],a:"Bangalore, India."},
+ {q:"How do I reach you?",k:["contact","reach","talk","email","linkedin","message","connect","hire"],a:"The best way is a message on LinkedIn. I'm always up for a conversation about AI, art, ideas, or what this moment means for the world.",l:["Message me on LinkedIn",LI]}
+];
+const log=$('#log');
+function say(t,who,link){const d=document.createElement('div');d.className='msg '+who;d.textContent=t;
+  if(link){d.append(' ');const a=document.createElement('a');a.href=link[1];a.target='_blank';a.rel='noopener';a.textContent=link[0];d.append(a)}
+  log.append(d);log.scrollTop=log.scrollHeight}
+function answer(text){say(text,'me');const t=text.toLowerCase();
+  let best=null,score=0;for(const r of QA){const s=r.k.filter(k=>new RegExp('\\b'+k+'\\b').test(t)).length+(r.q.toLowerCase()===t?5:0);if(s>score){score=s;best=r}}
+  setTimeout(()=>{if(best)say(best.a,'her',best.l);else say("I don't know that one. Ask Architha directly:",'her',["Message her on LinkedIn",LI])},reduce?0:350)}
+$('#chips').innerHTML=QA.map((r,k)=>`<button type="button" data-k="${k}">${r.q}</button>`).join('');
+$$('#chips button').forEach(b=>b.onclick=()=>answer(QA[b.dataset.k].q));
+$('#askform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(v){answer(v);$('#q').value=''}});
+
+/* ---------- Sit for a sketch ---------- */
+$('#sitform').addEventListener('submit',e=>{e.preventDefault();const n=$('#sn').value.trim();
+  const t=$$('.topics input:checked').map(i=>i.value);const list=t.length?t.join(', ').replace(/, ([^,]*)$/,' and $1'):'anything';
+  $('#outText').textContent=`Hi Architha, I'm ${n}. I'd love to sit for a sketch. Let's talk about ${list}.`;$('#out').classList.add('on')});
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#outText').textContent);e.target.textContent='Copied'}catch(err){e.target.textContent='Select and copy the text above'}});
+
+/* ---------- art up close (descriptions: to be written by Architha) ---------- */
+const ART={"art-self-portrait": {"t": "Meeting myself again", "y": "Pencil, May 2023", "x": "Twenties are supposed to be a confusing pursuit. Nobody has it figured out. Just do it. Try everything you want. It felt great to meet you again."}, "art-flower-crown": {"t": "From memory", "y": "Coffee on canvas", "x": "Painted with coffee, from memory, with no reference image."}, "art-guitar": {"t": "A gift to myself", "y": "2019", "x": "My birthday gift to myself. Life is a gift, and I don't intend on wasting it. Make each day count."}, "art-monochrome": {"t": "Intentional", "y": "Black and white", "x": "For the man who taught me to respect the motherland and to do justice to my profession, or whatever I do. To be intentional."}, "art-blue": {"t": "Perspectives", "y": "", "x": "Feel it differently. Look at it differently. If you feel like you're walking in circles, remember: life is all perspectives."}, "art-egyptian": {"t": "First sold overseas", "y": "Coffee painting", "x": "My first artwork sold overseas. Painted with coffee."}, "art-hoodie": {"t": "The young founder", "y": "Recent", "x": "One of my recent paintings. He plays a young founder in a C-drama I absolutely love. He is everything you'd want in a man."}, "art-violet": {"t": "So me", "y": "2019", "x": "Because I love myself, because I'm so me. This time is beautiful."}};
+$$('.art').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');const key=im.getAttribute('src').replace('img/','').replace('.webp','');
+  const d=ART[key]||{};dlg.classList.add('zoom');open({y:d.y||'',t:d.t||'',x:d.x||im.alt,i:im.getAttribute('src'),a:im.alt,h:'https://www.instagram.com/archeetha.studio/',lt:'More on Instagram'})}));
+dlg.addEventListener('close',()=>dlg.classList.remove('zoom'));
+/* ---------- gallery + nav ---------- */
+const g=$('#gallery');const step=d=>g.scrollBy({left:d*(g.querySelector('figure').offsetWidth+16),behavior:reduce?'auto':'smooth'});
+$('#prev').onclick=()=>step(-1);$('#nextBtn').onclick=()=>step(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+const links=$$('nav a');
+const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>navIO.observe(s));
+/* ---------- hosting interest ---------- */
+{const list=a=>a.length?a.join(', ').replace(/, ([^,]*)$/,' and $1'):'';
+$('#hostform').addEventListener('submit',e=>{e.preventDefault();const n=$('#hn').value.trim();
+  const t=list($$('input[name=ht]:checked').map(i=>i.value)),d=list($$('input[name=hd]:checked').map(i=>i.value)),pr=$('#hp').value.trim();
+  let m=`Hi Architha, I'm ${n}. I'd like a seat at your table in RR Nagar.`;if(t)m+=` I'm interested in ${t}.`;if(d)m+=` ${d[0].toUpperCase()+d.slice(1)} works best for me.`;if(pr)m+=` A problem I'd bring: ${pr}`;
+  $('#htext').textContent=m;$('#hout').classList.add('on')});
+$('#hcopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#htext').textContent);e.target.textContent='Copied'}catch(err){e.target.textContent='Select and copy the text above'}});}
+/* ---------- learning diary ---------- */
+{
+const SWIM=["Being outside my comfort zone has never felt better!",
+"\"It's 3 AM! Wakey-wakey Archie...\", this is what I have been telling myself since the beginning of this year. Consistently! Why? Read on to follow through my story, despite me not being a morning person...",
+"Swimming was something I wanted to learn because of my fascination with surfing. Since the recent days, we see surfing gaining traction in the coastal parts of the nation. As someone who kept up with the trends on the IG, there has never been a day when I didn't think about cutting through the waves. But you see, I can't swim! And swimming is part of the basics. How could I dream of surfing without knowing how to swim?! So, I took up swimming lessons.",
+"There are many lessons that I learnt during this process which relates with the challenges that we face in life:",
+"#Lesson 1: Training the outside is a spark-plug, training the inside takes effort! Real effort.",
+"Firstly, staying afloat or covering that 10 m distance felt daunting on me. There were days when I was fighting with the water. I had to first get used to the feel of it. Trust me, I have completed 3 months of being in the water, yet, there are days when I forget how to feel around it.",
+"The greatest advice that my coach ever told me was, \"Architha, I can help you train twice as many times. I could teach you the strokes, the techniques and everything... but, unless you train your mind, swimming will always remain difficult\".",
+"#Lesson 2: Going out of your 'comfort zone' will never be comfortable. But, you have to do it to level up!",
+"You see it happened exactly how my coach described, swimming the first 10 m was tricky, then moving to the deep side of the pool was unrealistic. Then covering my first 25 m felt extremely lucky. The first 50 m, was difficult. And then I did my first 100 m.",
+"You see, every time there was this transition, it was uncomfortable to the extent where I had episodes of drowning, sinking, drinking from the pool's water, headaches, sleepless nights, low energy and everything.",
+"But another piece of advice: It's not supposed to be easy. But the important fact is that you are present. Practicing! Everyday! Pushing yourself to do better! To keep that positive energy where you tell yourself, 'It's alright! I'm sure you will do better. This was only your first try!'",
+"I always wondered, how is it that a blind can see the world as easily as a person with the gift of sight. It's all about familiarity, the comfort of your surroundings.",
+"In spite of not being able to see the water world and the heaviness I used to experience in my eye for the rest of the day; I had become so accustomed to swimming without goggles that it felt scary to swim with them goggles on. The first few days felt so uncomfortable that I would remove my goggles to swim. So things are supposed to be unfamiliar and it's alright, for I know you will learn.",
+"Just be consistent!",
+"#Lesson 3: People matter! Trust, hope and you...",
+"I admit, believing in yourself is the best gift you could ever gift you. You need that kind of self-belief to trust in other people, who will trust in you.",
+"It's very simple! Let me explain: Remember the story of the tooth-fairy who was able to survive because of that one child's faith in her. Because she believed that there is at least one child, who bury that tooth. Find people; a strong support system, even if it is just one person who will trust you.",
+"To me, I could swim because I had my coach always telling me: \"You will learn. I know! You can do it.\" And that I have to calm my mind and ease into the process. To not think! To just let it be. To have fun. To not worry about not being able to do it. To learn and continuously upgrade. I was also gifted with a strong community (my co-swimmers) who encouraged me to always push through.",
+"So, about why you started reading through my post- to answer why I always wake up at 3 AM, I guess I really just want to learn to swim."];
+const E=[
+ {id:"swim-2023",tab:"2023 Swimming",date:"19 April 2023",t:"Coloring outside the lines",i:"img/swim-2023.webp",a:"Watercolour of Architha in a swim cap after a swim",cap:"After practice",body:SWIM},
+ {id:"research-iit",tab:"2025 Research",date:"2025, IIT Delhi",t:"Learning how to do research",i:"img/research-iit.webp",a:"Watercolour of Architha in a suit in front of Indian flags",cap:"The symposium",body:["Research intern at IIT Delhi. Presented my findings at a symposium."],more:["Read the study","https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study"]},
+ {id:"run-10k",tab:"2026 First 10K",date:"4 October 2026",t:"My first 10K",i:"img/run-10k.webp",a:"Watercolour of Architha looking at her finisher's medal",cap:"Selhon Marathon, AFS Yelahanka",body:["Selhon Marathon at AFS Yelahanka. Around 1 hr 7 min."]},
+ {id:"surf-uluwatu",tab:"2026 Surfing",date:"2026, Bali",t:"Learning to surf",i:"img/surf-uluwatu.webp",a:"Watercolour of Architha learning to surf in Bali",cap:"Cari Surf Camp",body:["Learnt to surf at Cari Surf Camp in Bali. Met so many cool people."]},
+ {id:"batik-ubud",tab:"2026 Batik",date:"2026, Ubud",t:"Javanese batik, and then the gym",i:"img/batik-ubud.webp",a:"Watercolour of Architha painting batik in Ubud",cap:"Ubud",body:["Painted Javanese batik in Ubud. Then I came home and started the gym."]}
+];
+const dlg2=$('#diary'),book=$('#book'),esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pages=[],starts={},cur=0,two=false,busy=false;
+const isTwo=()=>matchMedia('(min-width:900px)').matches;
+function photoPage(e){return `<div class="photo"><div class="snap"><img src="${e.i}" alt="${esc(e.a)}"></div><div class="cap">${esc(e.cap)}</div></div>`}
+function paginate(){
+  two=isTwo();pages=[];starts={};
+  const probe=document.createElement('div');probe.className='pg r';probe.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0';
+  probe.style.width=(two?book.clientWidth/2:book.clientWidth)+'px';probe.style.height=book.clientHeight+'px';
+  const inn=document.createElement('div');inn.className='in';probe.append(inn);document.body.append(probe);
+  const fits=()=>inn.scrollHeight<=inn.clientHeight+1;
+  for(const e of E){
+    if(two&&pages.length%2)pages.push('<div class="blank"></div>');
+    starts[e.id]=pages.length;pages.push(photoPage(e));
+    let html=`<p class="date">${esc(e.date)}</p><h3 class="ttl">${esc(e.t)}</h3>`;inn.innerHTML=html;
+    const blocks=e.body.map(b=>b.startsWith('#')?`<h4>${esc(b.slice(1))}</h4>`:`<p>${esc(b)}</p>`);
+    blocks.push(e.more?`<p class="soon">More of this entry soon. <a href="${e.more[1]}" target="_blank" rel="noopener">${esc(e.more[0])}</a></p>`:(e.body.length<3?'<p class="soon">More of this entry soon.</p>':''));
+    for(const b of blocks){if(!b)continue;inn.insertAdjacentHTML('beforeend',b);
+      if(fits())continue;
+      const el=inn.lastElementChild;
+      if(el.tagName==='P'&&!el.classList.contains('soon')){
+        const words=el.textContent.split(' ');el.textContent='';let i=0;
+        while(i<words.length){el.textContent+=(el.textContent?' ':'')+words[i];if(!fits()){el.textContent=el.textContent.slice(0,el.textContent.length-words[i].length).trim();break}i++}
+        if(!el.textContent)el.remove();
+        pages.push(inn.innerHTML);inn.innerHTML='';let rest=words.slice(i).join(' ');
+        while(rest){const q=document.createElement('p');inn.append(q);const w=rest.split(' ');let j=0;q.textContent='';
+          while(j<w.length){q.textContent+=(q.textContent?' ':'')+w[j];if(!fits()){q.textContent=q.textContent.slice(0,q.textContent.length-w[j].length).trim();break}j++}
+          rest=w.slice(j).join(' ');if(rest){pages.push(inn.innerHTML);inn.innerHTML=''}}
+      }else{el.remove();pages.push(inn.innerHTML);inn.innerHTML=b}}
+    if(inn.innerHTML)pages.push(inn.innerHTML);
+  }
+  if(two&&pages.length%2)pages.push('<div class="blank"></div>');
+  probe.remove();
+}
+const pageHTML=(k,side)=>`<div class="pg ${side}"><div class="in">${pages[k]??''}</div>${pages[k]!==undefined&&!/class="blank"/.test(pages[k])?`<span class="num">${k+1}</span>`:''}</div>`;
+const step=()=>two?2:1;
+function entryAt(k){let id=E[0].id;for(const e of E)if(starts[e.id]<=k)id=e.id;return id}
+function render(){
+  book.innerHTML=two?pageHTML(cur,'l')+pageHTML(cur+1,'r'):pageHTML(cur,'r');
+  const id=entryAt(cur);$$('#dTabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.e===id));
+  $('#dPos').textContent=`${E.find(e=>e.id===id).tab.replace(/^\d+ /,'')}, page ${cur+1} of ${pages.length}`;
+  $('#dPrev').disabled=cur===0;$('#dNext').disabled=cur+step()>=pages.length}
+function turn(dir){if(busy)return;const to=cur+dir*step();if(to<0||to>=pages.length)return;
+  if(reduce){cur=to;render();return}
+  busy=true;const leaf=document.createElement('div');leaf.className='leaf2 '+(dir>0?'fwd':'bwd');
+  if(two){
+    if(dir>0){leaf.innerHTML=`<div class="face">${pageHTML(cur+1,'r')}</div><div class="face back">${pageHTML(to,'l')}</div>`;
+      book.children[1].outerHTML=pageHTML(to+1,'r')}
+    else{leaf.innerHTML=`<div class="face">${pageHTML(cur,'l')}</div><div class="face back">${pageHTML(to+1,'r')}</div>`;
+      book.children[0].outerHTML=pageHTML(to,'l')}
+  }else{
+    if(dir>0){leaf.innerHTML=`<div class="face">${pageHTML(cur,'r')}</div>`;book.children[0].outerHTML=pageHTML(to,'r')}
+    else{leaf.innerHTML=`<div class="face">${pageHTML(to,'r')}</div>`}
+  }
+  leaf.querySelectorAll('.face>.pg').forEach(p=>p.style.height='100%');
+  book.append(leaf);
+  leaf.addEventListener('animationend',()=>{cur=to;render();busy=false},{once:true})}
+$('#dTabs').innerHTML=E.map(e=>`<button type="button" data-e="${e.id}">${esc(e.tab)}</button>`).join('');
+$$('#dTabs button').forEach(b=>b.onclick=()=>{cur=starts[b.dataset.e];render()});
+$('#dPrev').onclick=()=>turn(-1);$('#dNext').onclick=()=>turn(1);
+$('#dClose2').onclick=()=>dlg2.close();
+dlg2.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}});
+let sx=null;book.addEventListener('pointerdown',e=>{sx=e.clientX});book.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)turn(d<0?1:-1)});
+function openDiary(id){dlg2.showModal();paginate();cur=starts[id]||0;if(two&&cur%2)cur--;render()}
+window.openDiary=openDiary;
+$$('.open-diary').forEach(b=>b.addEventListener('click',()=>openDiary(b.dataset.e)));
+let rz;addEventListener('resize',()=>{if(!dlg2.open)return;clearTimeout(rz);rz=setTimeout(()=>{const id=entryAt(cur);paginate();cur=starts[id];render()},200)});
+}
+/* ---------- keep the name inside the screen, whatever font the phone renders ---------- */
+{const n=$('.name'),l=$('#letters');let busy=false;
+ const fit=()=>{if(busy)return;busy=true;n.style.fontSize='';
+   const avail=n.clientWidth-4,w=l.scrollWidth;
+   if(w>avail){const fs=parseFloat(getComputedStyle(n).fontSize);n.style.fontSize=Math.floor(fs*avail/w*0.96)+'px'}
+   requestAnimationFrame(()=>{busy=false})};
+ fit();
+ if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit);
+   document.fonts.load('900 60px Montserrat').then(fit).catch(()=>{})}
+ addEventListener('load',fit);
+ const nameRO=new ResizeObserver(fit);nameRO.observe(n);
+ setTimeout(fit,600);setTimeout(fit,1800);}
+/* ---------- zoom on scroll ---------- */
+if(!reduce){
+  const zs=[...document.querySelectorAll('.item figure,.gallery .art,.contact .wrap>img')];
+  zs.forEach(e=>{if(e.tagName==='IMG'){const w=document.createElement('span');w.className='zoom-in';w.style.display='block';w.style.borderRadius='50%';w.style.width='fit-content';e.before(w);w.append(e)}else e.classList.add('zoom-in')});
+  const targets=[...document.querySelectorAll('.zoom-in')];
+  const name=document.querySelector('.name'),stage=document.querySelector('.stage img');
+  let ticking=false;
+  const upd=()=>{ticking=false;const vh=innerHeight;
+    for(const t of targets){const r=t.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+      const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.9)));t.style.setProperty('--z',(1.14-0.14*p).toFixed(3))}
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+}
+</script>
+<style id="lux">
+.intro{position:relative;z-index:4}
+
+@media(max-width:600px){.name{font-size:13vw}}
+@media(max-width:600px){section{padding:64px 0!important}.flip{padding:40px 0!important}}
+@media(max-width:400px){nav a{letter-spacing:0!important;padding:8px 3px!important;font-size:12.5px!important}}
+/* polish pass: script only for the logo, the mission and artwork titles */
+:root{--sans:Montserrat,system-ui,sans-serif;--script:"Dancing Script",cursive}
+html{overflow-x:clip}
+.love .script{font:500 17px var(--sans);color:var(--soft)}
+.big button{font:500 16px var(--sans);padding:10px 20px;min-height:44px}
+.col h3{font:500 clamp(26px,2.4vw,32px)/1.1 var(--sans);letter-spacing:-.02em}
+.why{font:500 clamp(24px,2.8vw,32px)/1.25 var(--sans);letter-spacing:-.02em;color:var(--gold)}
+.yr>.script{font:500 clamp(32px,4vw,48px)/1 var(--sans);letter-spacing:-.03em}
+.pass .script.big2{font:400 17px/1.5 var(--sans);color:var(--soft)}
+.stamp .what{font:500 15px var(--sans)}
+.sit .script{font:500 clamp(24px,2.6vw,30px)/1.15 var(--sans);letter-spacing:-.02em}
+.dbody .script{font:500 13px var(--sans);color:var(--soft)!important;letter-spacing:0}
+.links{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
+.creds span+span{margin-top:2px}
+.hero .wrap,.about .wrap,.biz .wrap,.ask .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(320px,440px) minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.biz .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.ask .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+@media(min-width:760px){.contact .wrap{grid-template-columns:auto minmax(0,1fr)}}
+/* quiet-luxury pass */
+:root{--ink:#1c1b1a;--soft:#77716a;--gold:#a8864f;--sun:#a8864f;--sun-l:#faf8f4;--sage-l:#faf8f4;--paper:#f6f3ee;--line:#e9e4dc;--acc:var(--gold);--acc-l:#f6f3ee}
+[data-mode=learn]{--acc:#7d9273;--acc-l:#f4f6f2}
+body{letter-spacing:.005em}
+section{padding:clamp(88px,13vw,168px) 0}
+h2{font-weight:500;font-size:clamp(36px,5.6vw,64px);letter-spacing:-.03em}
+.contact h2{font-weight:500}
+.btn{border-radius:2px;font-weight:500;letter-spacing:.04em;padding:12px 26px;border-width:1px}
+.btn.main{background:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.main:hover{background:var(--gold);border-color:var(--gold)}
+.ul{text-decoration-thickness:1px;text-underline-offset:5px;font-weight:500}
+.work,.biz,.pass,.flip,.writing{background:#fff}
+.work,.biz,#learnings,#writing,.contact,.pass,#art{border-top:1px solid var(--line)}
+.item figure,.gallery img,.art,.duo div,.now,.chat,.sit,.book,.local,dialog,.chips button,.askform input,.sit input,.topics label,.msg{border-radius:2px}
+.duo .real{background:var(--paper)}.now{background:var(--paper)}
+.big{border-radius:2px;background:transparent;border:1px solid var(--line)}
+.big button{border-radius:2px}
+.big button[aria-pressed=true]{background:var(--ink);color:#fff}
+.yr>.script,.dbody .script,[data-mode=learn] .dbody .script{color:var(--gold)}
+.name{letter-spacing:-.05em}
+.col li,.posts a{border-top-color:var(--line)}
+.stamp.done,.stamp.todo{color:var(--gold)}
+nav a{font-weight:500;letter-spacing:.02em}
+nav a:hover,nav a[aria-current]{background:none;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+/* zoom: pictures settle from close-up to full view as they enter */
+.zoom-in{overflow:hidden}
+.zoom-in img{transform:scale(var(--z,1.14));transition:transform .2s linear;will-change:transform}
+@media (prefers-reduced-motion:reduce){.zoom-in img{transform:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Architha A Murthy","jobTitle":"AI Solution Analyst","worksFor":{"@type":"Organization","name":"Permevo"},"address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/architha-a-murthy/","https://www.instagram.com/archeetha.studio/","https://archithaaa.wixsite.com/likewater"]}</script>
 </body>
 </html>
