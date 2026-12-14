@@ -60,6 +60,7 @@ nav a:hover,nav a[aria-current]{background:var(--acc-l)}
 </style>
 <header>
   <div class="wrap">
+    <a class="brand" href="#top" aria-label="Architha A Murthy, back to top"><img src="img/favicon.svg" width="36" height="36" alt=""></a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#work" data-for="teach">Work</a><a href="#business" data-for="teach">Business</a><a href="#ask" data-for="teach">Ask</a><a href="#art" data-for="teach">Art</a>
@@ -975,6 +976,10 @@ if(!reduce){
 }
 </script>
 <style id="lux">
+.brand{flex:none;display:flex;align-items:center;min-height:44px;border-radius:9px}
+.brand img{width:36px;height:36px;display:block;transition:transform .3s}
+.brand:hover img{transform:rotate(-6deg)}
+@media(max-width:760px){.brand{min-height:40px}.brand img{width:30px;height:30px}}
 .intro{position:relative;z-index:4}
 
 @media(max-width:600px){.name{font-size:13vw}}
