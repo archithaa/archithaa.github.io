@@ -201,8 +201,7 @@ nav a:hover,nav a[aria-current]{background:var(--acc-l)}
             <ul class="tags"><li>Lead-intelligence pipelines</li><li>Bid and RFP analysis</li><li>Meeting-to-progress automation</li><li>Live client demos</li></ul>
           </div>
           <div role="group" class="face3 f-research" data-k="1" aria-label="Research"><h3>Research</h3><p class="lead">The gap between what governments promise on AI and what they deliver.</p>
-            <p class="proj"><b>CivicBob</b>, prioritising civic complaints in Bengaluru, built with IBM Bob. <span class="links"><a class="ul" href="https://github.com/archithaa/CivicBob" target="_blank" rel="noopener">See the code</a><a class="ul" href="https://lnkd.in/p/gC8qcafx" target="_blank" rel="noopener">Watch the demo</a></span></p>
-            <ul class="tags"><li>India AI Watch: state-level AI tracker</li></ul></div>
+            <p class="proj"><b>CivicBob</b>, prioritising civic complaints in Bengaluru, built with IBM Bob. <span class="links"><a class="ul" href="https://github.com/archithaa/CivicBob" target="_blank" rel="noopener">See the code</a><a class="ul" href="https://lnkd.in/p/gC8qcafx" target="_blank" rel="noopener">Watch the demo</a></span></p></div>
           <div role="group" class="face3 f-create" data-k="2" aria-label="Create">
             <div class="fan" aria-hidden="true"><img src="img/art-violet.webp" alt="" draggable="false"><img src="img/art-self-portrait.webp" alt="" draggable="false"><img src="img/art-flower-crown.webp" alt="" draggable="false"></div>
             <h3>Create</h3><p class="lead">Human faces, by hand.</p>
@@ -459,7 +458,7 @@ dialog.zoom img{aspect-ratio:auto;object-fit:contain;max-height:62vh;background:
       <h2>A table in RR Nagar</h2>
       <blockquote>
         <p>"Bangalore is India's startup hub, but if you live in RR Nagar, meaningful networking means a trip to Koramangala or Indiranagar. Every neighbourhood can be its own startup zone, so I'm starting one here.</p>
-        <p>I'm planning the first one for the first week of January, as we begin the new year."</p>
+        <p>Tell me when you're free, and I'll plan the first one around the people who want to come."</p>
         <cite>Architha</cite>
       </blockquote>
       <ul class="facts">
@@ -471,6 +470,8 @@ dialog.zoom img{aspect-ratio:auto;object-fit:contain;max-height:62vh;background:
     <form class="hform" id="hostform">
       <h3>I'd come to a table</h3>
       <div><label for="hn">Your name</label><input type="text" id="hn" required autocomplete="name"></div>
+      <div id="hcwrap" hidden><label for="hc">WhatsApp number or email</label><input type="text" id="hc" maxlength="120"><small style="display:block;margin-top:6px;color:var(--soft)">Only used to plan the table with you.</small></div>
+      <input type="text" id="hw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
       <fieldset><legend>What interests you?</legend>
         <label><input type="checkbox" name="ht" value="AI for my business">AI for my business</label><label><input type="checkbox" name="ht" value="building a product">Building a product</label><label><input type="checkbox" name="ht" value="meeting founders nearby">Meeting founders nearby</label><label><input type="checkbox" name="ht" value="ideas and the AI era">Ideas and the AI era</label>
       </fieldset>
@@ -478,7 +479,8 @@ dialog.zoom img{aspect-ratio:auto;object-fit:contain;max-height:62vh;background:
         <label><input type="checkbox" name="hd" value="Saturday morning">Saturday morning</label><label><input type="checkbox" name="hd" value="Saturday evening">Saturday evening</label><label><input type="checkbox" name="hd" value="Sunday morning">Sunday morning</label>
       </fieldset>
       <div><label for="hp">A problem you'd bring (optional)</label><textarea id="hp"></textarea></div>
-      <button class="btn main" type="submit" style="justify-self:start">Write my note</button>
+      <button class="btn main" type="submit" id="hsend" style="justify-self:start">Write my note</button>
+      <p id="hstatus" role="status" style="margin:0" hidden></p>
       <div class="out" id="hout" aria-live="polite"><p id="htext"></p><div class="row"><button class="btn" type="button" id="hcopy">Copy note</button><a class="btn main" href="https://www.linkedin.com/in/architha-a-murthy/" target="_blank" rel="noopener">Send it on LinkedIn</a></div></div>
     </form>
   </div>
@@ -762,10 +764,10 @@ const QA={
  shop:{q:"Can AI help my shop?",k:["shop","business","store","cafe","florist","small business","website","presence","brand","customers"],a:"I help small businesses in Bangalore use AI. Everybody deserves a digital presence: the real life of your business, and the one the public sees. Right now I'm working with a florist and a cafe.",n:["shopHow","reach"]},
  shopHow:{q:"What would that look like?",k:["look like","how does it work","what would","example","how would"],a:"It starts with the real one: the shop, the flowers, the coffee, the people who walk in. Then the public one: how the world finds you, sees you and talks to you online.",n:["reach","table"]},
  research:{q:"What do you research?",k:["research","policy","governance","civicbob","civiclens","government","civic","study"],a:"I study the gap between what governments promise on AI and what they deliver. I built CivicBob, a prototype that prioritises civic complaints in Bengaluru, with IBM Bob.",l:["See CivicBob on GitHub","https://github.com/archithaa/CivicBob"],n:["iit","reach"]},
- iit:{q:"Tell me about IIT Delhi",k:["iit","delhi","malaria","climate","symposium","paper","diplomacy"],a:"I was a Data Researcher at IIT Delhi on a climate and malaria study, and presented the findings at a CHRIST School of Law / Boston College symposium.",l:["Read the study","https://archithaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study"],n:["research","learn"]},
+ iit:{q:"Tell me about IIT Delhi",k:["iit","delhi","malaria","climate","symposium","paper","diplomacy"],a:"I was a Data Researcher at IIT Delhi on a climate and malaria study, and presented the findings at a CHRIST School of Law / Boston College symposium.",l:["Read the study","https://archithaaa.wixsite.com/likewater/post/when-climate-and-mosquitoes-adapt-faster-than-policy-christ-university-bengaluru-study"],n:["research","learn"]},
  art:{q:"Do you draw portraits?",k:["draw","portrait","portraits","art","artist","sketch","commission","paint","painting","coffee painting"],a:"Yes, human faces by hand, in pencil, ink, paint and even coffee. My first artwork sold overseas was a coffee painting.",l:["See my Instagram",IG],n:["sketch","reach"]},
  sketch:{q:"Can I sit for a sketch?",k:["sit for","sketch me","live sketch","draw me","portrait of me"],a:"Something I'm thinking about: sketching people live. We sit, have a chat, and I draw you in the meantime. Leave your name in the Sit for a sketch box below.",l:["Go to Sit for a sketch","#art"],n:["art"]},
- table:{q:"What's the RR Nagar table?",k:["table","rr nagar","host","hosting","meetup","founders","event","january","networking"],a:"A table of 5 to 6 in RR Nagar: women founders first, plus young professionals, small business owners and anyone curious about AI. Bring a real problem and we work it out together. I'm planning the first one for the first week of January.",l:["Save a seat","#host"],n:["reach"]},
+ table:{q:"What's the RR Nagar table?",k:["table","rr nagar","host","hosting","meetup","founders","event","january","networking"],a:"A table of 5 to 6 in RR Nagar: women founders first, plus young professionals, small business owners and anyone curious about AI. Bring a real problem and we work it out together. No date yet: tell me when you're free and I'll plan the first one around that.",l:["Tell me you're interested","#host"],n:["reach"]},
  learn:{q:"What are you learning?",k:["learning","learnt","learned","10k","run","surf","swim","gym","bali"],a:"In 2026 I ran my first 10K, learnt to surf in Bali and started the gym. In 2025 I learnt how to do research, and in 2023 I learnt to swim.",n:["next","reach"]},
  next:{q:"What's next for you?",k:["next","2027","plans","future","nepal","italy","italian","siena","bhutan","german","snowskate","trek"],a:"In 2027: teaching English at a monastery in Nepal, learning Italian in Siena, snowskating, improving my German, a monastery stay in Bhutan, and treks.",n:["learn","mission"]},
  mission:{q:"What drives you?",k:["drives","mission","why","believe","values","purpose","motivation"],a:"Life's greatest joy is to give and to take: to teach what I know, and to learn what I don't.",n:["intro","reach"]},
@@ -816,6 +818,25 @@ const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)
 $$('main section[id]').forEach(s=>navIO.observe(s));
 /* ---------- hosting interest ---------- */
 {const list=a=>a.length?a.join(', ').replace(/, ([^,]*)$/,' and $1'):'';
+/* Paste the Google Apps Script web app URL between the quotes to save sign-ups to your sheet.
+   While it is empty, the form writes a note to send on LinkedIn, as before. */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyaw2DUNHutz9CrNBMVAvy5aAcdRvPOn0tI-_B44RhiXZDweo-82AVe7uDe4clZIDdI/exec';
+if(SHEET_URL){$('#hcwrap').hidden=false;$('#hc').required=true;$('#hsend').textContent="I'm interested"}
+$('#hostform').addEventListener('submit',async e=>{
+  if(!SHEET_URL)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const f=e.currentTarget,b=$('#hsend'),st=$('#hstatus');
+  if(b.disabled)return;
+  const pick=n=>$$('input[name="'+n+'"]:checked').map(x=>x.value).join(', ');
+  const d=new URLSearchParams({name:$('#hn').value.trim(),contact:$('#hc').value.trim(),interests:pick('ht'),times:pick('hd'),problem:$('#hp').value.trim(),website:$('#hw').value});
+  b.disabled=true;b.textContent='Sending...';st.hidden=true;$('#hout').classList.remove('on');
+  try{
+    const j=await (await fetch(SHEET_URL,{method:'POST',body:d})).json();
+    if(!j.ok)throw 0;
+    f.reset();st.textContent="Thank you, you're on the list. I'll message you once I've found a time that suits most people.";
+  }catch(_){st.textContent="That didn't save. Please try again, or message me on LinkedIn."}
+  st.hidden=false;b.disabled=false;b.textContent="I'm interested";
+});
 $('#hostform').addEventListener('submit',e=>{e.preventDefault();const n=$('#hn').value.trim();
   const t=list($$('input[name=ht]:checked').map(i=>i.value)),d=list($$('input[name=hd]:checked').map(i=>i.value)),pr=$('#hp').value.trim();
   let m=`Hi Architha, I'm ${n}. I'd like a seat at your table in RR Nagar.`;if(t)m+=` I'm interested in ${t}.`;if(d)m+=` ${d[0].toUpperCase()+d.slice(1)} works best for me.`;if(pr)m+=` A problem I'd bring: ${pr}`;
